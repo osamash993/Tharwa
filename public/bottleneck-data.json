@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-29",
-  "note": "دورة 29 نوفمبر: فحص مصادر عامة لـ21 شركة بدرجات عمق متفاوتة (بعض الفهارس محجوبة أو ناقصة)؛ تعميق Ridge-i وNitricity وOsmoses وTropic وEnSilica وتصحيح تواريخ UptimeAI. لم يثبت طرح شراء أو عقد IBKR، وEquityZen أعاد 403. لم تتغير النقاط أو حالات التأهيل؛ لا ادعاء عناية واجبة شاملة. | 29 نوفمبر: اعتماد سياسة 3.0؛ تحويل مركز البحث إلى المدرجة في بداية التوسع التجاري، دون تعديل بيانات الشركات أو ادعاء فحص جديد.",
+  "updated": "2026-11-30",
+  "note": "توسعة تأسيسية أولية 3.0: إضافة Laboro.AI، Fusic، AML3D كمرشحين research؛ ليست مراجعة جميع الشركات أو تأهيلًا؛ بيانات FX وIBKR والشرعية والتاريخ الكامل ناقصة، مع حاجز شرعي خاص بـFusic وAML3D. Made Tech مؤجل للتحقق من التعافي.",
   "companies": [
     {
       "name": "Via Separations",
@@ -4159,6 +4159,584 @@
         "date": "2026-11-28",
         "scope": "تأكد الرمز 5572 ووحدة التداول 100 سهم والاتصال الإنجليزي وصفحة البحث العامة IBKR؛ لم يثبت عقد التداول أو صلاحيات الحساب."
       }
+    },
+    {
+      "name": "Laboro.AI",
+      "ticker": "5586",
+      "exchange": "Tokyo Growth",
+      "country": "اليابان",
+      "founded": "2016",
+      "listedSince": "2023-07-31",
+      "sector": "AI / industrial digitalization",
+      "valuationUsd": null,
+      "website": "https://laboro.ai/",
+      "source": "https://laboro.ai/ir/news/",
+      "sharia": "غير متحقق: مراجعة العملاء والأنشطة والفوائد والنسب المالية مطلوبة.",
+      "risk": "الاعتماد على ساعات الاستشارات؛ تراجع هامش الربح المتوقع؛ التقييم والتخفيف.",
+      "update": "FY26 إيرادات +36.5% وربح تشغيلي +98.7%؛ إطلاق حل تصميم أشباه الموصلات 27 نوفمبر.",
+      "profile": {
+        "overview": "حلول AI مخصصة وتطوير أنظمة؛ إطلاق حل تصميم أشباه الموصلات 27 نوفمبر لا يثبت مبيعاته.",
+        "thesis": "نمو وربحية مثبتان؛ اختبار تحول الخبرة إلى أصول قابلة لإعادة الاستخدام بدل نمو الموظفين.",
+        "market": "الطلب التجاري على AI الصناعي؛ حجم السوق القابل للخدمة غير مثبت.",
+        "competition": "مزودو تطوير AI وفرق العملاء الداخلية؛ لا دليل كاف على ميزة دفاعية.",
+        "management": "تدقيق الملكية والحوافز والمعاملات المرتبطة غير مكتمل.",
+        "financials": "FY23/24 منفردة: إيرادات ¥1,369/1,515M؛ FY25/26 موحدة ¥1,900/2,594M. FY26 ربح تشغيلي ¥380M (+98.7%) وصافي ¥284M (+94%)، هامش تشغيلي 14.6%، أصول ¥3,271M وحقوق ملكية ¥2,850M. توقع FY27 إيراد ¥3,713M وربح تشغيلي ¥404M؛ نمو الربح أبطأ من المبيعات. التدفقات والنقد والدين والتخفيف تحتاج مراجعة الأصل.",
+        "history": "إغلاق 27 نوفمبر ¥653، أسهم قائمة 15.98M بحسب FT؛ سعر IPO المعدل وتاريخ الإصدارات غير مكتملين.",
+        "valuation": "قيمة سوقية ¥10.43B بتاريخ 27 نوفمبر؛ لا تحويل USD دون FX مؤرخ. نحو 36.7x صافي FY26 حسابيًا؛ لا قيمة عادلة مثبتة.",
+        "catalysts": "حل أشباه الموصلات وتكرار حلول AI وتوسع العملاء.",
+        "risk": "نمو مرتبط بالموظفين، تراجع الهوامش المتوقعة وتقييم مرتفع.",
+        "invalidation": "فشل التوسع المتكرر أو تدهور EPS والتدفق لكل سهم أو إخفاق شرعي.",
+        "nextSteps": "تدقيق IPO والأسهم والتدفقات والديون والتوافق الشرعي وعقد IBKR والمنافسة.",
+        "decision": "research فقط؛ لا تأهيل.",
+        "sources": [
+          {
+            "label": "Laboro.AI — FY26 disclosure index",
+            "url": "https://laboro.ai/ir/news/",
+            "date": "2026-11-11"
+          },
+          {
+            "label": "TDnet results mirror",
+            "url": "https://disclosure.catr.jp/companies/628a1/152866/tdnet/09194/794900",
+            "date": "2026-11-11"
+          },
+          {
+            "label": "FT — market snapshot",
+            "url": "https://markets.ft.markitdigital.com/data/equities/tearsheet/summary?s=5586%3ATYO",
+            "date": "2026-11-27"
+          },
+          {
+            "label": "Laboro.AI — latest IR",
+            "url": "https://laboro.ai/ir/",
+            "date": "2026-11-27"
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "label": "إيرادات FY26",
+          "value": "¥2.594B",
+          "detail": "+36.5%"
+        },
+        {
+          "label": "ربح تشغيلي",
+          "value": "¥380M",
+          "detail": "+98.7%"
+        },
+        {
+          "label": "القيمة السوقية",
+          "value": "¥10.43B",
+          "detail": "27 Nov 2026"
+        },
+        {
+          "label": "سعر السهم",
+          "value": "¥653",
+          "detail": "27 Nov 2026"
+        }
+      ],
+      "series": {
+        "revenue": {
+          "label": "Revenue JPY M; FY23–24 standalone",
+          "points": [
+            {
+              "date": "2023",
+              "value": 1369
+            },
+            {
+              "date": "2024",
+              "value": 1515
+            },
+            {
+              "date": "2025",
+              "value": 1900
+            },
+            {
+              "date": "2026",
+              "value": 2594
+            }
+          ]
+        },
+        "price": {
+          "label": "Share price JPY",
+          "points": [
+            {
+              "date": "2026-11-27",
+              "value": 653
+            }
+          ]
+        }
+      },
+      "assessment": {
+        "market": {
+          "points": null,
+          "reason": "حجم السوق القابل للخدمة غير موثق",
+          "sources": [
+            {
+              "label": "Laboro.AI — FY26 disclosure index",
+              "url": "https://laboro.ai/ir/news/",
+              "date": "2026-11-11"
+            }
+          ]
+        },
+        "moat": {
+          "points": null,
+          "reason": "لا بيانات عن الاحتفاظ أو الملكية الفكرية",
+          "sources": [
+            {
+              "label": "Laboro.AI — FY26 disclosure index",
+              "url": "https://laboro.ai/ir/news/",
+              "date": "2026-11-11"
+            }
+          ]
+        },
+        "commercial": {
+          "points": 13,
+          "reason": "نمو مبيعات مثبت لكن تكرار الإيراد غير مفصول",
+          "sources": [
+            {
+              "label": "TDnet results mirror",
+              "url": "https://disclosure.catr.jp/companies/628a1/152866/tdnet/09194/794900",
+              "date": "2026-11-11"
+            }
+          ]
+        },
+        "financial": {
+          "points": 12,
+          "reason": "ربح ونمو مثبتان؛ التدفقات والتخفيف ناقصان",
+          "sources": [
+            {
+              "label": "TDnet results mirror",
+              "url": "https://disclosure.catr.jp/companies/628a1/152866/tdnet/09194/794900",
+              "date": "2026-11-11"
+            }
+          ]
+        },
+        "valuation": {
+          "points": null,
+          "reason": "لا قيمة عادلة أو FX مطابق",
+          "sources": [
+            {
+              "label": "FT — market snapshot",
+              "url": "https://markets.ft.markitdigital.com/data/equities/tearsheet/summary?s=5586%3ATYO",
+              "date": "2026-11-27"
+            }
+          ]
+        },
+        "governance": {
+          "points": null,
+          "reason": "لم يكتمل تدقيق الإدارة",
+          "sources": []
+        }
+      },
+      "type": "listed",
+      "status": "research",
+      "stage": "مدرجة — مرشح توسع تجاري أولي",
+      "reviewLevel": "public-reviewed",
+      "lastChecked": "2026-11-30",
+      "date": "2026-11-27",
+      "access": "مرجع السوق فقط؛ لم يتحقق عقد IBKR أو صلاحيات الحساب",
+      "contacts": [],
+      "accessChecked": null,
+      "investmentRoutes": [
+        {
+          "label": "مرجع علاقات المستثمرين",
+          "kind": "listing",
+          "status": "listed-reference",
+          "url": "https://laboro.ai/ir/news/",
+          "detail": "مرجع إفصاحات؛ لا إثبات شراء."
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-11-30",
+          "summary": "إضافة بحث أولي وفق 3.0؛ لم يكتمل التأهيل أو تقييم المحاور الستة."
+        }
+      ]
+    },
+    {
+      "name": "Fusic",
+      "ticker": "5256",
+      "exchange": "Tokyo Growth",
+      "country": "اليابان",
+      "founded": null,
+      "listedSince": null,
+      "sector": "Cloud / IoT",
+      "valuationUsd": null,
+      "website": "https://fusic.co.jp/",
+      "source": "https://fusic.co.jp/ir/library/financial_report",
+      "sharia": "حاجز جوهري: فهرس الإفصاحات الرسمي يذكر استثمارًا في 天郷醸造所 وإتمام تحويلها لشركة مرتبطة في ديسمبر 2025؛ تحقق من طبيعة نشاط التخمير ونسبه قبل أي تأهيل.",
+      "risk": "استثمار مرتبط بالتخمير يحتاج تحقق شرعي؛ انخفاض EPS والسيولة.",
+      "update": "Q1 FY27 مبيعات +26.8% مقابل EPS -41.8%.",
+      "profile": {
+        "overview": "خدمات سحابية وتطوير برمجيات وإعادة بيع AWS.",
+        "thesis": "نمو تجاري قائم لكن الربحية لكل سهم تتراجع؛ الفرضية مشروطة بتوسع منتجات ذات هامش أعلى.",
+        "market": "طلب الحوسبة السحابية؛ حجم السوق غير مفصول.",
+        "competition": "شركاء AWS ومزودو السحابة؛ قوة التسعير غير مثبتة.",
+        "management": "لم يكتمل فحص الإدارة والملكية.",
+        "financials": "Q1 FY27 (سبتمبر 2026): إيراد ¥675M مقابل ¥532M؛ ربح تشغيلي ¥33M مقابل ¥58M؛ صافي ¥23M مقابل ¥39M؛ EPS ¥18.29 مقابل ¥31.43، مخفف ¥18.07 مقابل ¥30.85. توقع FY27 ¥3.23B إيرادات؛ ليس محققًا. القوائم السنوية والتدفقات والدين والتخفيف لم تستكمل.",
+        "history": "إغلاق 27 نوفمبر ¥2,412؛ IPO وتاريخ الأسهم والتجزئات غير مكتمل.",
+        "valuation": "قيمة سوقية مرجعية ¥3.01B؛ FX وتقييم الدخول غير متحققين.",
+        "catalysts": "نمو الخدمات السحابية والمنتجات وتحسن الهوامش.",
+        "risk": "انخفاض EPS، الاعتماد على AWS، الاستثمار المرتبط بالتخمير.",
+        "invalidation": "تأكيد نشاط غير جائز وفق المعيار أو ضعف دائم لربحية السهم.",
+        "nextSteps": "أولوية فحص إفصاح الاستثمار المرتبط بالتخمير؛ إذا ثبت مانع شرعي استبعاد؛ ثم التاريخ المالي والأسهم والسيولة.",
+        "decision": "research مع حاجز شرعي واضح؛ ليست فرصة شراء.",
+        "sources": [
+          {
+            "label": "Fusic — official financial library",
+            "url": "https://fusic.co.jp/ir/library/financial_report",
+            "date": "2026-11-13"
+          },
+          {
+            "label": "Reuters — quarterly results",
+            "url": "https://www.stockopedia.com/share-prices/fusic-TYO%3A5256/news/table-fusic-q1-parent-results-01a1d3b7-040a-741c-990c-7d9555e029fe/",
+            "date": "2026-11-13"
+          },
+          {
+            "label": "Yahoo — market snapshot",
+            "url": "https://finance.yahoo.com/quote/5256.T/key-statistics/",
+            "date": "2026-11-27"
+          },
+          {
+            "label": "Fusic — official disclosures including brewery investment",
+            "url": "https://fusic.co.jp/ir/library",
+            "date": "2025-12-01"
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "label": "إيرادات Q1 FY27",
+          "value": "¥675M",
+          "detail": "+26.8%"
+        },
+        {
+          "label": "EPS",
+          "value": "¥18.29",
+          "detail": "مقابل ¥31.43"
+        },
+        {
+          "label": "القيمة السوقية",
+          "value": "¥3.01B",
+          "detail": "27 Nov 2026"
+        }
+      ],
+      "series": {
+        "revenue": {
+          "label": "Q1 revenue JPY M",
+          "points": [
+            {
+              "date": "2025-09",
+              "value": 532
+            },
+            {
+              "date": "2026-09",
+              "value": 675
+            }
+          ]
+        },
+        "eps": {
+          "label": "Q1 EPS JPY",
+          "points": [
+            {
+              "date": "2025-09",
+              "value": 31.43
+            },
+            {
+              "date": "2026-09",
+              "value": 18.29
+            }
+          ]
+        },
+        "price": {
+          "label": "Share price JPY",
+          "points": [
+            {
+              "date": "2026-11-27",
+              "value": 2412
+            }
+          ]
+        }
+      },
+      "assessment": {
+        "market": {
+          "points": null,
+          "reason": "حجم السوق الخاص غير مثبت",
+          "sources": []
+        },
+        "moat": {
+          "points": null,
+          "reason": "ميزة AWS غير مثبتة",
+          "sources": []
+        },
+        "commercial": {
+          "points": 11,
+          "reason": "نمو الإيرادات لكن مزيج إعادة البيع يحتاج فحصًا",
+          "sources": [
+            {
+              "label": "Fusic — official financial library",
+              "url": "https://fusic.co.jp/ir/library/financial_report",
+              "date": "2026-11-13"
+            },
+            {
+              "label": "Reuters — quarterly results",
+              "url": "https://www.stockopedia.com/share-prices/fusic-TYO%3A5256/news/table-fusic-q1-parent-results-01a1d3b7-040a-741c-990c-7d9555e029fe/",
+              "date": "2026-11-13"
+            }
+          ]
+        },
+        "financial": {
+          "points": 8,
+          "reason": "EPS والربح التشغيلي يتراجعان رغم نمو الإيراد",
+          "sources": [
+            {
+              "label": "Reuters — quarterly results",
+              "url": "https://www.stockopedia.com/share-prices/fusic-TYO%3A5256/news/table-fusic-q1-parent-results-01a1d3b7-040a-741c-990c-7d9555e029fe/",
+              "date": "2026-11-13"
+            }
+          ]
+        },
+        "valuation": {
+          "points": null,
+          "reason": "تقييم الدخول غير مكتمل",
+          "sources": [
+            {
+              "label": "Yahoo — market snapshot",
+              "url": "https://finance.yahoo.com/quote/5256.T/key-statistics/",
+              "date": "2026-11-27"
+            }
+          ]
+        },
+        "governance": {
+          "points": null,
+          "reason": "استثمار مرتبط يحتاج تدقيقًا",
+          "sources": [
+            {
+              "label": "Fusic — official disclosures including brewery investment",
+              "url": "https://fusic.co.jp/ir/library",
+              "date": "2025-12-01"
+            }
+          ]
+        }
+      },
+      "type": "listed",
+      "status": "research",
+      "stage": "مدرجة — مرشح توسع تجاري أولي",
+      "reviewLevel": "public-reviewed",
+      "lastChecked": "2026-11-30",
+      "date": "2026-11-27",
+      "access": "مرجع السوق فقط؛ لم يتحقق عقد IBKR أو صلاحيات الحساب",
+      "contacts": [],
+      "accessChecked": null,
+      "investmentRoutes": [
+        {
+          "label": "مرجع علاقات المستثمرين",
+          "kind": "listing",
+          "status": "listed-reference",
+          "url": "https://fusic.co.jp/ir/library/financial_report",
+          "detail": "مرجع إفصاحات؛ لا إثبات شراء."
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-11-30",
+          "summary": "إضافة بحث أولي وفق 3.0؛ لم يكتمل التأهيل أو تقييم المحاور الستة."
+        }
+      ]
+    },
+    {
+      "name": "AML3D",
+      "ticker": "AL3",
+      "exchange": "ASX",
+      "country": "أستراليا",
+      "founded": null,
+      "listedSince": null,
+      "sector": "Advanced industrial manufacturing",
+      "valuationUsd": null,
+      "website": "https://aml3d.com/",
+      "source": "https://aml3d.com/investors",
+      "sharia": "غير متحقق؛ تعرض كبير للدفاع البحري الأمريكي وفوائد نقدية A$1.009M وفق FY26؛ يلزم فحص نسب النشاط والدخل.",
+      "risk": "خسائر سنوية وتركيز دفاعي وتخفيف محتمل.",
+      "update": "FY26 إيرادات مع الإيجار A$12.5M (+70%)؛ EBITDA H2 موجب لكن السنة خاسرة.",
+      "profile": {
+        "overview": "طباعة معدنية صناعية ARCEMY للتصنيع واسع النطاق.",
+        "thesis": "انتقال من إثبات التقنية إلى عقود فعلية؛ لا يثبت ربحًا سنويًا مستدامًا.",
+        "market": "تصنيع صناعي متقدم وسلاسل توريد؛ تركيز دفاعي كبير.",
+        "competition": "التصنيع التقليدي والطباعة المعدنية المنافسة؛ مقارنة التكلفة والاعتمادات مطلوبة.",
+        "management": "تدقيق الملكية والإصدارات مطلوب.",
+        "financials": "FY26 إيرادات عادية A$11.760M مقابل A$6.669M؛ مع الإيجار A$12.473M. EBITDA سنوي -A$4.234M، H2 +A$0.608M. نقد A$26.7M عند يونيو. أعمال متعاقدة مرحلة FY27 A$16.8M؛ pipeline A$78M ليس عقودًا. الفائدة A$1.009M؛ تدفقات وrunway والتخفيف غير مكتملة.",
+        "history": "قيمة سوقية A$56.74M وسعر A$0.10 بتاريخ 27 نوفمبر. تاريخ IPO والتجزئات والإصدارات قيد البحث.",
+        "valuation": "القيمة السوقية A$56.74M؛ لا تحويل USD أو قيمة عادلة مثبتة.",
+        "catalysts": "تنفيذ العقود وتحويل الطلب إلى تدفق نقدي؛ توسع صناعي خارج الدفاع.",
+        "risk": "خسارة سنوية، تركيز دفاعي، فوائد، احتمال التخفيف.",
+        "invalidation": "استمرار خسائر التشغيل أو إخفاق العقود أو مانع شرعي.",
+        "nextSteps": "فحص إفصاحات أكتوبر والتمويل والأسهم والدفاع والنسب الشرعية؛ لا تأهيل قبل إثبات المسار.",
+        "decision": "research أولي مشروط؛ لا اعتبار H2 EBITDA ربحًا صافيًا.",
+        "sources": [
+          {
+            "label": "AML3D — FY26 results",
+            "url": "https://aml3d.com/aml3d-delivers-record-fy2026-revenue-reports-h2-profit",
+            "date": "2026-08-31"
+          },
+          {
+            "label": "AML3D — annual report mirror",
+            "url": "https://www.listcorp.com/asx/al3/aml3d-limited/news/2026-annual-report-to-shareholders-3398598.html",
+            "date": "2026-08-31"
+          },
+          {
+            "label": "ASX AL3 market snapshot",
+            "url": "https://stockanalysis.com/quote/asx/AL3/market-cap/",
+            "date": "2026-11-27"
+          },
+          {
+            "label": "AML3D — investor announcements",
+            "url": "https://aml3d.com/investors",
+            "date": "2026-10-27"
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "label": "إيرادات FY26 مع الإيجار",
+          "value": "A$12.5M",
+          "detail": "+70%"
+        },
+        {
+          "label": "EBITDA FY26",
+          "value": "-A$4.23M",
+          "detail": "خسارة سنوية"
+        },
+        {
+          "label": "نقد يونيو",
+          "value": "A$26.7M",
+          "detail": "FY26"
+        },
+        {
+          "label": "القيمة السوقية",
+          "value": "A$56.74M",
+          "detail": "27 Nov"
+        }
+      ],
+      "series": {
+        "revenue": {
+          "label": "Ordinary revenue AUD M",
+          "points": [
+            {
+              "date": "2025",
+              "value": 6.669
+            },
+            {
+              "date": "2026",
+              "value": 11.76
+            }
+          ]
+        },
+        "price": {
+          "label": "Share price AUD",
+          "points": [
+            {
+              "date": "2026-11-27",
+              "value": 0.1
+            }
+          ]
+        }
+      },
+      "assessment": {
+        "market": {
+          "points": null,
+          "reason": "حجم السوق القابل للخدمة غير مثبت",
+          "sources": [
+            {
+              "label": "AML3D — FY26 results",
+              "url": "https://aml3d.com/aml3d-delivers-record-fy2026-revenue-reports-h2-profit",
+              "date": "2026-08-31"
+            }
+          ]
+        },
+        "moat": {
+          "points": null,
+          "reason": "مقارنة تقنية مستقلة ناقصة",
+          "sources": [
+            {
+              "label": "AML3D — FY26 results",
+              "url": "https://aml3d.com/aml3d-delivers-record-fy2026-revenue-reports-h2-profit",
+              "date": "2026-08-31"
+            }
+          ]
+        },
+        "commercial": {
+          "points": 13,
+          "reason": "عقود فعلية وأعمال مرحلة لكن تركيز دفاعي",
+          "sources": [
+            {
+              "label": "AML3D — FY26 results",
+              "url": "https://aml3d.com/aml3d-delivers-record-fy2026-revenue-reports-h2-profit",
+              "date": "2026-08-31"
+            }
+          ]
+        },
+        "financial": {
+          "points": 8,
+          "reason": "نقد موجود وخسارة سنوية رغم تحسن H2؛ runway غير مثبت",
+          "sources": [
+            {
+              "label": "AML3D — FY26 results",
+              "url": "https://aml3d.com/aml3d-delivers-record-fy2026-revenue-reports-h2-profit",
+              "date": "2026-08-31"
+            },
+            {
+              "label": "AML3D — annual report mirror",
+              "url": "https://www.listcorp.com/asx/al3/aml3d-limited/news/2026-annual-report-to-shareholders-3398598.html",
+              "date": "2026-08-31"
+            }
+          ]
+        },
+        "valuation": {
+          "points": null,
+          "reason": "سعر موثق لكن تقييم الدخول غير مكتمل",
+          "sources": [
+            {
+              "label": "ASX AL3 market snapshot",
+              "url": "https://stockanalysis.com/quote/asx/AL3/market-cap/",
+              "date": "2026-11-27"
+            }
+          ]
+        },
+        "governance": {
+          "points": null,
+          "reason": "تدقيق الإصدارات والملكية ناقص",
+          "sources": [
+            {
+              "label": "AML3D — investor announcements",
+              "url": "https://aml3d.com/investors",
+              "date": "2026-10-27"
+            }
+          ]
+        }
+      },
+      "type": "listed",
+      "status": "research",
+      "stage": "مدرجة — مرشح توسع تجاري أولي",
+      "reviewLevel": "public-reviewed",
+      "lastChecked": "2026-11-30",
+      "date": "2026-11-27",
+      "access": "مرجع السوق فقط؛ لم يتحقق عقد IBKR أو صلاحيات الحساب",
+      "contacts": [],
+      "accessChecked": null,
+      "investmentRoutes": [
+        {
+          "label": "مرجع علاقات المستثمرين",
+          "kind": "listing",
+          "status": "listed-reference",
+          "url": "https://aml3d.com/investors",
+          "detail": "مرجع إفصاحات؛ لا إثبات شراء."
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-11-30",
+          "summary": "إضافة بحث أولي وفق 3.0؛ لم يكتمل التأهيل أو تقييم المحاور الستة."
+        }
+      ]
     }
   ],
   "history": [
@@ -4201,6 +4779,10 @@
     {
       "date": "2026-11-29",
       "summary": "اعتماد منهجية 3.0: 85% مدرجة و15% خاصة؛ نطاق المدرجة 5M–1B USD وتوقيت الدخول بعد إثبات المنتج وقبل النضج؛ إضافة نمو لكل سهم وتدقيق التخفيف وكفاءة تخصيص رأس المال. حفظ جميع الشركات والتقييمات السابقة."
+    },
+    {
+      "date": "2026-11-30",
+      "summary": "توسعة تأسيسية أولية 3.0: إضافة Laboro.AI، Fusic، AML3D كمرشحين research؛ ليست مراجعة جميع الشركات أو تأهيلًا؛ بيانات FX وIBKR والشرعية والتاريخ الكامل ناقصة، مع حاجز شرعي خاص بـFusic وAML3D. Made Tech مؤجل للتحقق من التعافي."
     }
   ],
   "policy": {
