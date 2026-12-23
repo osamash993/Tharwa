@@ -743,12 +743,22 @@ body.bn-active .fab{display:none}
   <button class="ibtn" onclick="enterAmb(true)"><i class="ti ti-device-tv"></i><span class="tip">الشاشة الحية (L)</span></button>
   <button class="ibtn" onclick="openSettings('alerts')"><i class="ti ti-bell-ringing"></i><span class="bd" id="bellBd">2</span><span class="tip">التنبيهات</span></button>
   <button class="ibtn" onclick="openZakat()"><i class="ti ti-building-mosque"></i><span class="tip">الزكاة</span></button>
+  <button class="ibtn" id="perfNav" type="button" aria-label="الأداء الاستثماري" aria-pressed="false" title="الأداء الاستثماري"><i class="ti ti-chart-bar"></i><span class="tip">الأداء الاستثماري</span></button>
   <button class="ibtn" id="bnNav" type="button" aria-label="رادار الفرص" aria-pressed="false" title="رادار الفرص"><i class="ti ti-radar"></i><span class="tip">رادار الفرص</span></button>
   <button class="ibtn" onclick="openSettings()"><i class="ti ti-settings"></i><span class="tip">الإعدادات</span></button>
   <div class="live"><i></i>LIVE</div>
   <div class="clock" id="clock">--:--:--</div>
 </header>
 
+<main id="perfWorkspace" class="perf-workspace" hidden>
+<div class="perf-head"><div><span class="tag">PERFORMANCE / INVESTMENTS</span><h1>الأداء الاستثماري</h1><div class="mu">الأسهم والصناديق والذهب · الريال السعودي (SAR)</div></div><div class="perf-controls"><select id="perfYear" aria-label="فترة الأداء"></select><button id="perfReload" type="button"><i class="ti ti-refresh"></i> تحديث الأسعار</button><button id="perfBack" type="button"><i class="ti ti-arrow-back-up"></i> الرئيسية</button></div></div>
+<div id="perfStatus" role="status" class="perf-alert"></div>
+<section class="p"><div class="ph"><h3><i class="ti ti-chart-bar"></i> ملخص الأداء <small id="perfPeriod" class="mu n"></small></h3><span class="tag">PERFORMANCE OVERVIEW</span></div><div class="perf-kpis" id="perfKpis"></div></section>
+<div class="perf-columns"><section class="p"><div class="ph"><h3><i class="ti ti-chart-line"></i> الأداء مقابل الهدف</h3><span class="tag">TWR · BENCHMARK</span></div><div id="perfChart"></div><div class="leg"><span><i style="background:var(--c)"></i> أداء المحفظة</span><span><i style="background:var(--c60)"></i> هدف 7% سنوياً</span><span><i style="background:var(--muted)"></i> هدف 10% سنوياً</span></div><p class="perf-note">العائد الزمني يعزل أثر الشراء والبيع، بافتراض تمويل الشراء أول اليوم والسحب والتوزيعات بنهايته. الأهداف مركبة منذ أول استثمار بالفترة، وليست مضمونة.</p></section><section class="p"><div class="ph"><h3><i class="ti ti-calendar-stats"></i> السجل السنوي</h3><span class="tag">YEARLY RECORD</span></div><div id="perfYearRows"></div><div id="perfBridge" class="perf-bridge"></div></section></div>
+<section class="p"><div class="ph"><h3><i class="ti ti-briefcase"></i> الأداء بحسب الأصل</h3><div class="perf-filter" id="perfFilters"><button data-f="all" class="on">الكل</button><button data-f="etf">صناديق</button><button data-f="stock">أسهم</button><button data-f="gold">ذهب</button></div><span class="tag">ASSET BREAKDOWN</span></div><div class="perf-tablewrap"><table class="perf-table"><thead><tr><th>الأصل</th><th>بداية الفترة</th><th>المشتريات</th><th>المبيعات</th><th>نهاية الفترة</th><th>التوزيعات</th><th>صافي الربح</th><th>TWR الفترة</th><th>منذ الشراء*</th><th></th></tr></thead><tbody id="perfAssets"></tbody></table></div><p class="perf-note">اضغط على الأصل لعرض دفعات الشراء. * العائد البسيط منذ الشراء = الربح الشامل للتوزيعات / مجموع تكلفة الدفعات. يشمل الأصول المباعة ولا يفترض أن التوزيعات المتوقعة استُلمت.</p></section>
+<section class="p perf-detail" id="perfDetail" hidden><div class="ph"><div><span class="mu">تفاصيل الأصل المختار</span><div class="perf-title" id="perfAssetName"></div></div><div class="perf-filter" id="perfLotMode"><button data-m="period" class="on">الفترة المختارة</button><button data-m="all">منذ الشراء</button></div><span class="tag">PURCHASE LOTS · FIFO</span></div><div class="perf-lot-kpis" id="perfLotKpis"></div><div class="perf-tablewrap"><table class="perf-table"><thead><tr><th>تاريخ الشراء</th><th>الكمية الأصلية</th><th>كمية الفترة</th><th>المباعة</th><th>المتبقية</th><th>تكلفة الدفعة</th><th id="perfLotBase">أساس المقارنة</th><th>متحصلات البيع</th><th>قيمة النهاية</th><th>الربح السعري</th><th>العائد</th></tr></thead><tbody id="perfLots"></tbody></table></div><p class="perf-note" id="perfLotNote"></p></section>
+<p class="perf-foot">المصدر: الحركات المحفوظة في ثروة وأسعار الإغلاق التاريخية من Yahoo Finance. صرف USD/SAR على أساس 3.75، وHKD بسعر HKD/USD التاريخي × 3.75، وبقية العملات بسعرها التاريخي. الذهب تقدير وفق معادلة ثروة وليس عرض شراء تاجر. الإغلاق السنوي يعاد احتسابه من السجل.</p>
+</main>
 <main class="grid" id="bnDashboard">
 
   <section class="col">
@@ -951,7 +961,8 @@ body.bn-active .fab{display:none}
 <script src="./geo-vendor.js?v=a2a10de3c276"></script>
 <script src="./impact-policy.js?v=8fb831f0310f"></script>
 <script src="./market-pulse.js?v=edbca7f8017b"></script>
-<script src="./app.js?v=72ad76e4a52a"></script>
+<link rel="stylesheet" href="./performance.css?v=91a8e9abf82d">
+<script src="./app.js?v=d081b1e05e45"></script>
 <script>
 (()=>{
 'use strict';
@@ -1205,5 +1216,6 @@ async function load(){const run=++seq;$('bnStatus').textContent='جاري الت
 $('bnTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{type=b.dataset.type;$('bnTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});$('bnQuery').oninput=render;for(const id of ['bnSector','bnState','bnSort'])$(id).onchange=render;$('bnRefresh').onclick=load;
 })();
 </script>
+<script type="module" src="./performance.js?v=60608d1bd163"></script>
 </body>
 </html>

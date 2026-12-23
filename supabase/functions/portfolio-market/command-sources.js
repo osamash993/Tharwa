@@ -55,3 +55,16 @@ export async function getGlobeQuotes(value){const l=list(value,40);return cached
 export async function getMarketBriefing(){return cached('briefing-v1',900000,async()=>{
  const feeds=[{url:'https://www.federalreserve.gov/feeds/press_monetary.xml',source:'Federal Reserve',countryCodes:['US']},{url:'https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US',source:'Yahoo Finance'},{url:'https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EHSI&region=US&lang=en-US',source:'Yahoo Finance',countryCodes:['CN','HK']},{url:'https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC%3DF&region=US&lang=en-US',source:'Yahoo Finance'}];
  const items=[],unavailable=[];await Promise.all(feeds.map(async f=>{try{const r=await fetchRemote(f.url);if(r.getResponseCode()!==200)throw Error();const rows=parseNewsRSS(r.getContentText(),{name:'',symbol:''}).filter(n=>n.date&&Date.now()-Date.parse(n.date)<7*86400000&&/federal|fomc|fed\b|rates?|treasury|yields?|inflation|cpi|pce|payroll|employment|gdp|china|chinese|beijing|hong kong|oil|brent|opec|crude|tariff|sanction|war|gold|bullion|retail|pmi|ism\b/i.test(n.t));for(const n of rows)items.push({...n,source:f.source,scope:'macro',a:'اقتصاد وأسواق',related:[],countryCodes:f.countryCodes});}catch{unavailable.push(f.source);}}));return {ok:unavailable.length<feeds.length,items:[...new Map(items.map(n=>[n.url,n])).values()].sort((a,b)=>b.date.localeCompare(a.date)),unavailable};});}
+// Performance history is separate from the existing one-year chart contract.
+export async function getPerformanceHistory(s){
+ s=symbol(s);
+ return cached('performance-history-v1:'+s,43200000,async()=>{
+  const r=await json('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(s)+'?interval=1d&range=10y&events=splits');
+  const d=r.chart?.result?.[0],closes=d?.indicators?.quote?.[0]?.close;
+  if(!d||!Array.isArray(closes))throw Error('No historical closes');
+  const points=(d.timestamp||[]).map((t,i)=>({d:new Date(t*1000).toISOString().slice(0,10),p:closes[i]})).filter(x=>Number.isFinite(x.p)&&x.p>0);
+  const splits=Object.values(d.events?.splits||{}).filter(x=>Number.isFinite(x.date)).map(x=>({d:new Date(x.date*1000).toISOString().slice(0,10),ratio:x.splitRatio||null}));
+  if(!points.length)throw Error('No historical closes');
+  return {ok:true,symbol:s,currency:d.meta.currency,points,splits,source:'Yahoo Finance historical closes',at:Date.now(),range:'10y'};
+ });
+}

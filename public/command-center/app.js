@@ -631,7 +631,7 @@ function openAsset(n){
       <div class="sect"><i class="ti ti-list"></i> حركاتك على ${n} (${txs.length})</div>
       ${txs.map(t=>`<div class="row clk" onclick="openTx(${TXNS.indexOf(t)})" title="تفاصيل الحركة"><div class="nm"><div class="t">${t[2]==='Buy'?'شراء':'بيع'}</div><div class="s"><span class="n">${t[0]}</span> · ${fmt(t[3],p.t==='Gold'?1:0)} @ ${natFmt(t[4],t[8]?.currency||p.cur)}</div></div><span class="n" style="color:${t[2]==='Buy'?'var(--cb)':'var(--muted)'}">${t[2]==='Sell'?'+':''}${fmtC(txSAR(t))}</span></div>`).join('')}
       ${p.sells.map(s=>`<div class="row"><div class="nm"><div class="t mu">نتيجة البيع ${s.date}</div><div class="s">تكلفة FIFO ${fmtC(s.basis)}</div></div>${pnlTxt(s.pnl,s.basis)}</div>`).join('')}
-  </div></div><div class="asset-actions" role="group" aria-label="إجراءات الأصل"><button class="tourbtn"  onclick="openTxForm('${n}')"><i class="ti ti-plus"></i> حركة جديدة</button><button class="tourbtn"  onclick="openSettings('alerts','${n}')"><i class="ti ti-bell-plus"></i> نبّهني عند سعر</button></div></div>`);if(p.yh&&!historyData[p.yh])loadHistory(n);if(p.t==='Stock')loadDividendSources();
+  </div></div><div class="asset-actions" role="group" aria-label="إجراءات الأصل"><button class="tourbtn" onclick="openInvestmentPerformance(${dividendArg(n)})"><i class="ti ti-chart-bar"></i> الأداء والدفعات</button><button class="tourbtn"  onclick="openTxForm('${n}')"><i class="ti ti-plus"></i> حركة جديدة</button><button class="tourbtn"  onclick="openSettings('alerts','${n}')"><i class="ti ti-bell-plus"></i> نبّهني عند سعر</button></div></div>`);if(p.yh&&!historyData[p.yh])loadHistory(n);if(p.t==='Stock')loadDividendSources();
 }
 
 function mainland(f,cc){const ll=LL[cc];if(f.geometry.type!=='MultiPolygon')return f;
