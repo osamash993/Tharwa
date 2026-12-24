@@ -24,3 +24,18 @@ test('calendar missing credentials stays honest and never inserts fixed demo eve
  try{const r=await getCalendar([{symbol:'NOEVENTS',name:'Example'}]);assert.equal(r.ok,true);assert(r.items.every(e=>e.c==='macro'&&e.cached&&e.verifiedAt&&/^https:\/\/www\.(federalreserve|bls|bea)\.gov\//.test(e.url)));assert(!r.items.some(e=>e.c==='earn'||e.c==='div'));assert(r.unavailable.some(s=>s.includes('FMP')));}
  finally{globalThis.fetch=previous;}
 });
+
+test('performance history refresh revalidates a stale server cache and throttles rapid repeats',async()=>{
+ const {getPerformanceHistory}=await import('../supabase/functions/portfolio-market/command-sources.js');
+ const previous=globalThis.fetch,now=Date.now;let count=0,t=Date.parse('2026-12-31T18:00:00Z');
+ Date.now=()=>t;
+ globalThis.fetch=async()=>{count++;return new Response(JSON.stringify({chart:{result:[{meta:{currency:'USD'},timestamp:[1798675200],indicators:{quote:[{close:[100+count]}]}}]}}));};
+ try{
+  await getPerformanceHistory('YEARTEST');assert.equal(count,1);
+  t+=6*3600000;await getPerformanceHistory('YEARTEST');assert.equal(count,1);
+  const result=await getPerformanceHistory('YEARTEST',{refresh:true});assert.equal(count,2);
+  assert.equal(result.points[0].p,102);
+  await getPerformanceHistory('YEARTEST',{refresh:true});assert.equal(count,2);
+  assert.equal((await getPerformanceHistory('YEARTEST')).points[0].p,102);
+ }finally{globalThis.fetch=previous;Date.now=now;}
+});

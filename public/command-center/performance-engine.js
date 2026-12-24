@@ -42,9 +42,10 @@ export function unitQuote(asset,d,histories){
  }
  const raw=hist.currency,cur=raw==='GBp'||raw==='GBX'?'GBP':raw;
  if(!cur)return null;
- const rate=cur==='SAR'?1:cur==='USD'?3.75:cur==='HKD'?(lookup(histories['HKDUSD=X'],d)?.p??NaN)*3.75:lookup(histories[cur+'SAR=X'],d)?.p;
+ const fxSymbol=cur==='SAR'||cur==='USD'?null:cur==='HKD'?'HKDUSD=X':cur+'SAR=X',fx=fxSymbol?lookup(histories[fxSymbol],d):null;
+ const rate=cur==='SAR'?1:cur==='USD'?3.75:cur==='HKD'?(fx?.p??NaN)*3.75:fx?.p;
  if(!valid(rate)||rate<=0)return null;
- return {value:p.p*rate/(raw==='GBp'||raw==='GBX'?100:1),date:p.d,estimated:false};
+ return {value:p.p*rate/(raw==='GBp'||raw==='GBX'?100:1),date:p.d,estimated:false,fxSymbol,fxDate:fx?.d??null};
 }
 function replay(asset,cut){
  const lots=[],ordered=asset.tx.filter(t=>t.date<=cut).sort((a,b)=>a.date.localeCompare(b.date));let error=false;
@@ -103,6 +104,34 @@ export function performanceReport(assets,period,histories,currentQuotes={}){
  const investorReturn=opening==null||ending==null||applicable.some(r=>r.error)?null:xirr(flows);
  const timeline=calculateTwr(applicable.map(r=>r.asset),period,histories,currentQuotes);
  return {rows:applicable,opening,ending,buy,sell,div,pnl,investorReturn,twr:timeline?.twr??null,series:timeline?.series||[],firstFunded:timeline?.firstFunded??null,coverage:applicable.filter(r=>r.pnl!=null).length,count:applicable.length};
+}
+// A carried price can support an indicative value, but it cannot establish
+// a final annual comparison. Weekends are known; an unverified exchange holiday
+// deliberately remains provisional rather than being silently treated as final.
+export function expectedYearEndSession(symbol,end){
+ let d=end,weekend=/\.SR$/i.test(symbol)?[5,6]:[0,6];
+ while(weekend.includes(new Date(dateNum(d)).getUTCDay()))d=previousDay(d);
+ return d;
+}
+export function yearEndStatus(report,period,histories){
+ const issues=[];
+ const check=(r,q,cut,side)=>{
+  const expected=expectedYearEndSession(r.asset.yh||'',cut);
+  // A current-day daily bar can still be intraday. Require history fetched after
+  // the UTC date closed, even if Riyadh has already moved to the next year.
+  const complete=(symbol,date,want)=>date===want&&Number(histories[symbol]?.at)>=dateNum(want)+day;
+  if(!q||q.live||!complete(r.asset.yh,q.date,expected))
+   issues.push({asset:r.asset.name,side,symbol:r.asset.yh,expected,actual:q?.date??null});
+  if(q?.fxSymbol){
+   const fxExpected=expectedYearEndSession(q.fxSymbol,cut);
+   if(!complete(q.fxSymbol,q.fxDate,fxExpected))issues.push({asset:r.asset.name,side,symbol:q.fxSymbol,expected:fxExpected,actual:q.fxDate??null});
+  }
+ };
+ for(const r of report.rows){
+  if(r.opening!==0)check(r,r.openingQuote,previousDay(period.start),'opening');
+  if(r.ending!==0)check(r,r.endQuote,period.end,'closing');
+ }
+ return {final:report.count>0&&report.coverage===report.count&&report.twr!=null&&!issues.length,issues};
 }
 export function calculateTwr(assets,{start,end},histories,currentQuotes={}){
  if(!assets.length||dateNum(end)<dateNum(start)||dateNum(end)-dateNum(start)>366*12*day)return null;

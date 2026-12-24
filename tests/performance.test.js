@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizePerformance,marketSymbols,assetReport,performanceReport,calculateTwr,unitQuote,xirr,periodFor} from '../public/command-center/performance-engine.js';
+import {normalizePerformance,marketSymbols,assetReport,performanceReport,calculateTwr,unitQuote,xirr,periodFor,yearEndStatus} from '../public/command-center/performance-engine.js';
 const asset={name:'A',id:'1',kind:'stock',cur:'SAR',yh:'A',tx:[{id:1,date:'2025-12-29',action:'Buy',qty:10,sar:100},{id:2,date:'2026-01-02',action:'Buy',qty:5,sar:60},{id:3,date:'2026-01-03',action:'Sell',qty:4,sar:52}],div:[{date:'2026-01-03',sar:3}]};
 const h={A:{ok:true,currency:'SAR',points:[{d:'2025-12-29',p:10},{d:'2025-12-31',p:11},{d:'2026-01-01',p:11},{d:'2026-01-02',p:12},{d:'2026-01-03',p:13},{d:'2026-01-04',p:14}],splits:[]}};
 const period={start:'2026-01-01',end:'2026-01-04'};
@@ -59,4 +59,27 @@ test('HKD uses actual historical HKD/USD cross; not current FX or a one-day SARH
  const a={...asset,cur:'HKD',yh:'HK'};
  const hist={HK:{ok:true,currency:'HKD',points:[{d:'2026-01-03',p:100}],splits:[]},'HKDUSD=X':{ok:true,currency:'USD',points:[{d:'2026-01-03',p:.128}]}};
  assert.equal(unitQuote(a,'2026-01-04',hist).value,48);assert.deepEqual(marketSymbols([a]),['HK','HKDUSD=X']);
+});
+
+test('year rollover never treats a carried December 30 price or an intraday bar as final',()=>{
+ const a={...asset,tx:[{date:'2026-12-30',action:'Buy',qty:10,sar:1000}],div:[]};
+ const period=periodFor('2026','2027-01-01','2026-12-30');
+ const hist={A:{ok:true,currency:'SAR',at:Date.parse('2026-12-31T18:00:00Z'),points:[{d:'2026-12-30',p:110}]}};
+ let r=performanceReport([a],period,hist);assert.equal(r.ending,1100);assert.equal(r.coverage,1);
+ assert.equal(yearEndStatus(r,period,hist).final,false);
+ assert.deepEqual(yearEndStatus(r,period,hist).issues.map(i=>[i.actual,i.expected]),[['2026-12-30','2026-12-31']]);
+ hist.A.points.push({d:'2026-12-31',p:120});
+ r=performanceReport([a],period,hist);assert.equal(yearEndStatus(r,period,hist).final,false);
+ hist.A.at=Date.parse('2027-01-01T00:05:00Z');hist.A.points[1].p=119;
+ r=performanceReport([a],period,hist);assert.equal(r.ending,1190);assert.ok(Math.abs(r.twr-19)<1e-8);assert.equal(yearEndStatus(r,period,hist).final,true);
+});
+
+test('year-end FX date is checked separately and legitimate weekend dates are accepted',()=>{
+ const a={...asset,cur:'GBp',yh:'TEST.L',tx:[{date:'2023-12-29',action:'Buy',qty:10,sar:1000}],div:[]};
+ const period=periodFor('2023','2024-01-01','2023-12-29'),at=Date.parse('2024-01-01');
+ const hist={'TEST.L':{ok:true,currency:'GBp',at,points:[{d:'2023-12-29',p:2500}]},'GBPSAR=X':{ok:true,at,points:[{d:'2023-12-28',p:4.8}]}};
+ let r=performanceReport([a],period,hist);assert.equal(yearEndStatus(r,period,hist).final,false);
+ assert.equal(yearEndStatus(r,period,hist).issues[0].symbol,'GBPSAR=X');
+ hist['GBPSAR=X'].points.push({d:'2023-12-29',p:4.8});
+ r=performanceReport([a],period,hist);assert.equal(yearEndStatus(r,period,hist).final,true);
 });
