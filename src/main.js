@@ -52,6 +52,12 @@ window.cloudFailure=e=>{
 };
 const api=createAPI(client,{demo,onError:window.cloudFailure,onAuthRequired:window.cloudFailure,onStatus:message=>{indicator.textContent=message;if(!api.isBlocked())clearCloudError();}});
 window.portfolioAPI=api.rpc;
+import * as giftGold from './gift-gold.js';
+import * as transactionHistory from './transaction-history.js';
+import {mountGiftGold} from './gift-gold-ui.js';
+window.mountGiftGold=mountGiftGold;
+window.giftGold=giftGold;
+window.transactionHistory=transactionHistory;
 setupCommandData({api,client,demo,onError:window.cloudFailure});
 const commandView=createCommandView({api,onError:window.cloudFailure});
 window.openDividendEditor=id=>commandView.editDividend(id);

@@ -1735,6 +1735,7 @@ function openEditOther(id) {
   openModal('otherModal');
 }
 function renderRegistry(byType, totalCur) {
+  window.mountGiftGold?.($('giftGoldLegacy'),{spot:getLivePrice('Gold')?.price,usdSAR:fx.USD,format:fmtC});
   const grid = $('regGrid');
   if (!grid) return;
   const typeIcon = {
@@ -1810,6 +1811,8 @@ let txnRateVisible = false;
 let _txnLens = 'time';
 function setTxnLens(v) {
   _txnLens = v;
+  if(v==='all'){_txnSelectedMonth=null;renderTxnTable();}
+  if(v==='time')renderTxnTable();
   document.querySelectorAll('.txn-lens').forEach(b => b.classList.toggle('on', b.dataset.lens === v));
   const timeEls = [$('txnGrouped')];
   const assetEl = $('txnByAsset');
@@ -2187,7 +2190,7 @@ function renderTxnTable() {
   const fActs = [...(_msState?.fAction || [])];
   const fMonths = [...(_msState?.fMonth || [])];
   let f = [...txns].sort((a, b) => b.date.localeCompare(a.date));
-  if (srch) f = f.filter(t => t.assetName.toLowerCase().includes(srch) || (t.date || '').includes(srch));
+  if (srch) f = f.filter(t => t.assetName.toLowerCase().includes(srch) || (t.date || '').includes(srch) || (t.remarks||'').toLowerCase().includes(srch));
   if (fTypes.length) f = f.filter(t => fTypes.includes(t.assetType));
   if (fActs.length) f = f.filter(t => fActs.includes(t.action));
   if (fMonths.length) f = f.filter(t => fMonths.some(m => (t.date || '').startsWith(m)));
@@ -2273,10 +2276,11 @@ function renderTxnTable() {
     const posC = netToMkt >= 0 ? 'var(--gold)' : 'var(--red)';
     const posArrow = netToMkt >= 0 ? '▲' : '▼';
     renderTxnSummaryMobile(invested, liquidated, netToMkt, activeYear, byCat);
-    const mobF = _txnMobileFilter === 'all' ? fy : fy.filter(t => _txnMobileFilter==='Dividend'?t.incomeType==='Dividend':t.action === _txnMobileFilter);
+    const scope = _txnLens==='all'?f:fy;
+    const mobF = _txnMobileFilter === 'all' ? scope : scope.filter(t => _txnMobileFilter==='Dividend'?t.incomeType==='Dividend':t.action === _txnMobileFilter);
     const mGroups = {};
     mobF.forEach(t => {
-      const mm = (t.date || '????-??').slice(0, 7);
+      const mm = _txnLens==='all'?'all':(t.date || '????-??').slice(0, 7);
       (mGroups[mm] = mGroups[mm] || []).push(t);
     });
     const mMonths = Object.keys(mGroups).sort().reverse();
@@ -2294,8 +2298,8 @@ function renderTxnTable() {
     if (!listMonths.length) html += '<div class="empty" style="border:none">لا حركات بهذا الفلتر</div>';else html += listMonths.map(m => {
       const items = mGroups[m];
       const [y, mo] = m.split('-');
-      const monthLabel = `${monthNamesAr[parseInt(mo) - 1] || mo} ${y}`;
-      const collapsed = collapsedMonths.has(m);
+      const monthLabel = m==='all'?'جميع الحركات':`${monthNamesAr[parseInt(mo) - 1] || mo} ${y}`;
+      const collapsed = m!=='all'&&collapsedMonths.has(m);
       const mInv = items.filter(t => t.action === 'Buy').reduce((a, t) => a + Math.abs(pN(t.totalCostSAR)), 0);
       const mLiq = items.filter(t => t.action === 'Sell').reduce((a, t) => a + Math.abs(pN(t.totalCostSAR)), 0);
       const mNet = mInv - mLiq;

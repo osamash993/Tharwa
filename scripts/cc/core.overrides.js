@@ -17,7 +17,7 @@ function series(){return [];}
 function syncSnapshot(force=false){
  const next=ENGINE.snapshot();const fingerprint=JSON.stringify({...next,updatedAt:0,status:undefined});
  const statusChanged=JSON.stringify(S.status)!==JSON.stringify(next.status);
- if(!force&&fingerprint===lastSnapshot){S.status=next.status;updateConnection();return;}
+ if(!force&&fingerprint===lastSnapshot){S.status=next.status;updateConnection();if($('giftGoldCC'))mountCCGiftGold();return;}
  const old=S;S=next;lastSnapshot=fingerprint;
  replaceObject(AS,S.AS);replaceObject(FX,{...S.FX,SAR:1});replaceObject(catGoals,S.catGoals);replaceObject(XRAY_DATA,S.XRAY_DATA);replaceObject(XR_COUNT,S.XR_COUNT);
  for(const [arr,key] of [[TXNS,'TXNS'],[CASH,'CASH'],[PROP,'PROP'],[OTHER,'OTHER']])arr.splice(0,arr.length,...(key==='OTHER'?S.OTHER.filter(visibleOther):S[key]));

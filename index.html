@@ -1200,6 +1200,7 @@ html.ios-light:has(body.original-app.ready){background:#f2f2f7;color-scheme:ligh
 </style>
 
 
+<link rel="stylesheet" href="./gift-gold.css">
 </head>
 <body class="original-app">
 <div id="auth-screen"></div>
@@ -1440,6 +1441,7 @@ html.ios-light:has(body.original-app.ready){background:#f2f2f7;color-scheme:ligh
 
   <!-- العدسات (موبايل) -->
   <div id="txnLens" style="display:none;gap:7px;margin-bottom:12px">
+    <button class="txn-lens" data-lens="all" onclick="setTxnLens('all')"><i class="ti ti-list-details"></i> كل الحركات</button>
     <button class="txn-lens on" data-lens="time" onclick="setTxnLens('time')"><i class="ti ti-calendar"></i> حسب الوقت</button>
     <button class="txn-lens" data-lens="asset" onclick="setTxnLens('asset')"><i class="ti ti-coins"></i> حسب الأصل</button>
   </div>
@@ -1573,6 +1575,7 @@ html.ios-light:has(body.original-app.ready){background:#f2f2f7;color-scheme:ligh
   </div>
 
   <div class="reg-grid" id="regGrid"></div>
+  <section id="giftGoldLegacy" class="gift-register"></section>
 </div>
 
 

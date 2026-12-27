@@ -712,6 +712,8 @@ body.bn-active .fab{display:none}
 @media(max-width:1260px) and (min-width:1151px){#bnDetail .bn-profile-grid{grid-template-columns:minmax(210px,.7fr) minmax(300px,1.3fr)}#bnDetail .bn-profile-grid>.bn-profile-side:last-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#bnDetail{width:calc(100% - 16px);max-height:calc(100dvh - 20px);border-radius:10px}.bn-dialog-scroll{padding:8px}.bn-dialog-head{padding:6px 8px}}
 </style>
+<link rel="stylesheet" href="../gift-gold.css">
+<style>.history-filters{align-items:end;margin-bottom:16px}.history-rows{display:grid;gap:4px}.history-row{width:100%;font:inherit;text-align:start;background:transparent;border:0;color:inherit;cursor:pointer}.history-row .nm{flex:1;min-width:0}.history-row .s{overflow-wrap:anywhere;white-space:normal}.history-row>.n{flex-shrink:0}.history-row:focus-visible{outline:1px solid var(--c)}</style>
 </head>
 <body class="booting">
 <div id="boot" onclick="window._skip&&window._skip()">
@@ -835,7 +837,7 @@ body.bn-active .fab{display:none}
 
   <section class="bottom">
     <div class="p">
-      <div class="ph"><h3><i class="ti ti-list"></i> الحركات — إيقاع استثمارك</h3><span class="tag">TXN STREAM</span></div>
+      <div class="ph"><h3><i class="ti ti-list"></i> الحركات — إيقاع استثمارك</h3><button class="fbtn sm ghost" onclick="allTxnFilters={};openAllTransactions()"><i class="ti ti-list-details"></i> كل الحركات</button></div>
       <div class="txg">
         <div>
           <div style="font-size:10.5px;color:var(--c)">صافي ما وجّهته للسوق · <span id="txnYearLabel"></span></div>
@@ -962,7 +964,7 @@ body.bn-active .fab{display:none}
 <script src="./impact-policy.js?v=8fb831f0310f"></script>
 <script src="./market-pulse.js?v=edbca7f8017b"></script>
 <link rel="stylesheet" href="./performance.css?v=91a8e9abf82d">
-<script src="./app.js?v=d081b1e05e45"></script>
+<script src="./app.js?v=a5ae69f34633"></script>
 <script>
 (()=>{
 'use strict';

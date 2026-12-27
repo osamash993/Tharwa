@@ -113,6 +113,9 @@ markup=markup.replace('<div id="evList" style="max-height:236px;overflow-y:auto;
 markup=markup.replace('<div class="p">\n      <div class="ph"><h3><i class="ti ti-atom-2">', '<div class="p analysis-panel">\n      <div class="ph"><h3><i class="ti ti-atom-2">')
 markup=markup.replace('<div class="p">\n      <div class="ph"><h3><i class="ti ti-radar">', '<div class="p events-panel">\n      <div class="ph"><h3><i class="ti ti-radar">')
 markup=markup.replace('</head>','<link rel="stylesheet" href="./integration.css">\n<script src="./safety.js"></script>\n</head>')
+# Full transaction register and gift settings use the same styling in the generated page.
+markup=markup.replace('<span class="tag">TXN STREAM</span>', '<button class="fbtn sm ghost" onclick="allTxnFilters={};openAllTransactions()"><i class="ti ti-list-details"></i> كل الحركات</button>',1)
+markup=markup.replace('</head>', '<link rel="stylesheet" href="../gift-gold.css"><style>.history-filters{align-items:end;margin-bottom:16px}.history-rows{display:grid;gap:4px}.history-row{width:100%;font:inherit;text-align:start;background:transparent;border:0;color:inherit;cursor:pointer}.history-row .nm{flex:1;min-width:0}.history-row .s{overflow-wrap:anywhere;white-space:normal}.history-row>.n{flex-shrink:0}.history-row:focus-visible{outline:1px solid var(--c)}</style></head>',1)
 markup=markup.replace('</body>','<script src="./impact-policy.js"></script>\n<script src="./market-pulse.js"></script>\n<script src="./geo-vendor.js"></script>\n<script src="./app.js"></script>\n</body>')
 markup=markup.replace('تصوّر — البنية والحسابات من O.db · القيم والأخبار تجريبية','O.db · بيانات محفظتك · <a href="#" onclick="ENGINE.legacy();return false">الواجهة السابقة</a>')
 markup=markup.replace('المواعيد تجريبية — بالتنفيذ من تقويم Yahoo وإعدادات الزكاة وتوقع الأهداف','الأحداث من المصادر المتاحة وإعداداتك؛ التوقعات موسومة بوضوح')

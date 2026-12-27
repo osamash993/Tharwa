@@ -258,6 +258,40 @@ function renderTx(){
  $('txList').innerHTML=dividendDashboardHTML()+`<div class="sect clk" onclick="openMonth(${selM})">حركات ${selected.k} ←</div>`+(selected.L.slice(0,4).map(txRow).join('')||'<div class="mu">لا حركات استثمارية</div>')+`<div class="kg2">${cell('استثمرت',fmtC(selected.inv))}${cell('سيّلت',fmtC(selected.liq))}</div><div class="sect">أحدث الحركات</div>`+recent.slice(0,5).map(x=>x.html).join('');
 }
 const txRow=t=>`<div class="row clk" onclick="openTx(${TXNS.indexOf(t)})"><div class="nm"><div class="t">${t[2]==='Buy'?'شراء':'بيع'} · ${t[1]}</div><div class="s"><span class="n">${t[0]}</span> · ${fmt(t[3],AS[t[1]].t==='Gold'?1:0)} ${AS[t[1]].t==='Gold'?'غ':'وحدة'} @ ${natFmt(t[4],AS[t[1]].cur)}</div></div><span class="n" style="color:${t[2]==='Buy'?'var(--cb)':'var(--muted)'}">${t[2]==='Buy'?'':'+'}${fmtC(txSAR(t))}</span></div>`;
+let allTxnFilters={};
+function openAllTransactions(){
+ activeDialog={fn:'openAllTransactions',args:[]};
+ const f=allTxnFilters,rows=parent.commandStorage.raw().txns||[];
+ const names=[...new Set(rows.map(t=>t.assetName))].sort((a,b)=>a.localeCompare(b));
+ const opts=(pairs,value)=>pairs.map(([v,l])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(l)}</option>`).join('');
+ openHolo(`<div class="all-txn-dialog">${modalHead('TRANSACTION HISTORY','كل الحركات','سجل متصل لجميع السنوات، بدون التنقل بين الأشهر')}
+ <div class="fgrid history-filters">
+ <label class="ff">بحث<input id="histQ" class="fi" value="${esc(f.q||'')}" placeholder="أصل، ملاحظات، تاريخ..." oninput="updateAllTransactions()"></label>
+ <label class="ff">الأصل أو الحساب<select id="histAsset" class="fi" onchange="updateAllTransactions()">${opts([['','كل الأصول'],...names.map(n=>[n,n])],f.asset||'')}</select></label>
+ <label class="ff">الفئة<select id="histType" class="fi" onchange="updateAllTransactions()">${opts([['','كل الفئات'],['Stock','أسهم وصناديق'],['Gold','ذهب'],['Property','أملاك'],['Cash','نقدي']],f.type||'')}</select></label>
+ <label class="ff">العملية<select id="histAction" class="fi" onchange="updateAllTransactions()">${opts([['','كل العمليات'],['Buy','شراء'],['Sell','بيع'],['Deposit','إيداع'],['Dividend','توزيعات'],['Withdrawal','سحب']],f.action||'')}</select></label>
+ <label class="ff">من تاريخ<input id="histFrom" type="date" class="fi" value="${esc(f.from||'')}" onchange="updateAllTransactions()"></label>
+ <label class="ff">إلى تاريخ<input id="histTo" type="date" class="fi" value="${esc(f.to||'')}" onchange="updateAllTransactions()"></label>
+ <label class="ff">الترتيب<select id="histSort" class="fi" onchange="updateAllTransactions()">${opts([['newest','الأحدث أولاً'],['oldest','الأقدم أولاً']],f.sort||'newest')}</select></label>
+ <button class="fbtn sm ghost" onclick="allTxnFilters={};openAllTransactions()">مسح الفلاتر</button></div>
+ <div class="section-heading"><h3>سجل الحركات</h3><span id="histCount" class="n mu"></span></div>
+ <div id="histRows" class="history-rows"></div></div>`);
+ updateAllTransactions();
+}
+function updateAllTransactions(){
+ const fields={q:'histQ',asset:'histAsset',type:'histType',action:'histAction',from:'histFrom',to:'histTo',sort:'histSort'};
+ allTxnFilters=Object.fromEntries(Object.entries(fields).map(([k,id])=>[k,$(id)?.value||'']));
+ const all=parent.commandStorage.raw().txns||[],rows=parent.transactionHistory.filterTransactions(all,allTxnFilters);
+ $('histCount').textContent=rows.length+' / '+all.length+' حركة';
+ $('histRows').innerHTML=rows.map(t=>`<button type="button" class="row clk history-row" data-history-id="${esc(t.id)}"><div class="nm"><div class="t">${esc(parent.transactionHistory.actionLabel(t))} · ${esc(t.assetName)}</div><div class="s"><span class="n">${esc(t.date)}</span> · ${esc(KLF[t.assetType]||t.assetType)}${t.qty?' · '+fmt(Math.abs(Number(t.qty)),t.assetType==='Gold'?2:0)+(t.assetType==='Gold'?' غ':' وحدة'):''}${t.remarks?' · '+esc(t.remarks):''}</div></div><span class="n">${fmtC(Math.abs(Number(t.totalCostSAR)||0))}</span><i class="ti ti-chevron-left"></i></button>`).join('')||'<p class="empty">لا توجد حركات مطابقة للفلاتر.</p>';
+ $('histRows').querySelectorAll('[data-history-id]').forEach(b=>b.onclick=()=>openHistoryTxn(b.dataset.historyId));
+}
+function openHistoryTxn(id){
+ const it=TXNS.findIndex(t=>String(t[8]?.id)===String(id)),ct=CTX.findIndex(t=>String(t.id)===String(id));
+ if(it>=0)openTx(it);else if(ct>=0)openCtx(ct);else{const t=parent.commandStorage.raw().txns.find(t=>String(t.id)===String(id));if(!t)return;activeDialog=null;openHolo(modalHead('TRANSACTION',t.assetName,esc(t.date))+`<div class="kg">${cell('الحركة',esc(parent.transactionHistory.actionLabel(t)))}${cell('القيمة',fmtC(Math.abs(Number(t.totalCostSAR)||0)))}</div>`);}
+ const back=document.createElement('button');back.type='button';back.className='fbtn sm ghost';back.textContent='العودة لكل الحركات';back.onclick=openAllTransactions;$('hb').append(back);
+}
+
 function renderGoals(){
  const T=totals();$('goals').innerHTML=goalCategories().map(k=>{const current=T.by[k]?.cur||0,goal=Number(catGoals[k])||0,pct=percent(current,goal);return `<div class="go clk" onclick="openCat('${k}')"><div class="h"><span>${KLF[k]}</span><b class="n">${goal?fmt(pct,1)+'%':'غير محدد'}</b></div><div class="tr"><i style="width:${Math.min(100,pct)}%"></i></div><div class="f"><span>الحالي ${fmtC(current)}</span><span>متبقي ${fmtC(Math.max(0,goal-current))}</span></div></div>`;}).join('');
  $('pj').innerHTML=`<div class="projection-note"><span>متوسط الاستثمار الشهري</span><b class="n">${fmtC(S.monthly)}</b></div>`+S.projections.map(p=>`<div class="pj"><span>${p.r?fmt(p.r*100)+'%':'ادخار فقط'}</span><b class="n">${p.months==null?'أكثر من 50 سنة':p.months===0?'تحقق الهدف':Math.floor(p.months/12)+'y '+p.months%12+'m'}</b></div>`).join('');
@@ -894,19 +928,20 @@ const ST=Object.assign({idle:1,spin:'n',translate:false,reduce:false,burn:true,e
 let DELETED=[];
 let stTab='general',stNewAsset=false;
 const ST_TABS=[['general','عام','ti-adjustments-horizontal'],['assets','الأصول والحسابات','ti-briefcase'],['alerts','التنبيهات','ti-bell'],['events','التقويم','ti-calendar-event'],['data','البيانات والمصادر','ti-database'],['display','الواجهة','ti-device-desktop']];
-function openSettings(tab,arg){stTab=tab||'general';activeDialog={fn:'openSettings',args:[stTab]};ST._pre=arg||null;openHolo(`<div class="settings-dialog">${modalHead('SYSTEM CONFIGURATION','الإعدادات','محفظتك، على طريقتك')}<div class="settings-layout"><nav class="stabs">${ST_TABS.map(([k,l,i])=>`<button data-t="${k}" class="${stTab===k?'on':''}" onclick="stGo('${k}')"><i class="ti ${i}"></i>${l}</button>`).join('')}</nav><div id="stBody">${stBody()}</div></div></div>`);if(arg==='new')$('registryAdd')?.setAttribute('open','');if(arg==='other')$('stOther')?.scrollIntoView({block:'start'});}
+function openSettings(tab,arg){stTab=tab||'general';activeDialog={fn:'openSettings',args:[stTab]};ST._pre=arg||null;openHolo(`<div class="settings-dialog">${modalHead('SYSTEM CONFIGURATION','الإعدادات','محفظتك، على طريقتك')}<div class="settings-layout"><nav class="stabs">${ST_TABS.map(([k,l,i])=>`<button data-t="${k}" class="${stTab===k?'on':''}" onclick="stGo('${k}')"><i class="ti ${i}"></i>${l}</button>`).join('')}</nav><div id="stBody">${stBody()}</div></div></div>`);mountCCGiftGold();if(arg==='new')$('registryAdd')?.setAttribute('open','');if(arg==='other')$('stOther')?.scrollIntoView({block:'start'});}
+function mountCCGiftGold(){parent.mountGiftGold?.($('giftGoldCC'),{spot:S.goldOunce,usdSAR:FX.USD,format:fmtC,styles:'cc'});}
 function stGo(t){
  stTab=t;activeDialog={fn:'openSettings',args:[t]};
  document.querySelectorAll('.stabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  const b=$('stBody');b.style.animation='none';void b.offsetHeight;b.style.animation='';
- const html=stBody();b.innerHTML=html;b._settingsHTML=html;$('hb').scrollTop=0;moreHint();
+ const html=stBody();b.innerHTML=html;b._settingsHTML=html;mountCCGiftGold();$('hb').scrollTop=0;moreHint();
 }
 function stRefresh(){
  const b=$('stBody'),h=$('hb');if(!b||!h)return;
- activeDialog={fn:'openSettings',args:[stTab]};const html=stBody();if(b._settingsHTML===html)return;
+ activeDialog={fn:'openSettings',args:[stTab]};const html=stBody();if(b._settingsHTML===html){mountCCGiftGold();return;}
  const scroll=h.scrollTop,bodyScroll=b.scrollTop,focused=document.activeElement?.id;
  const details=[...b.querySelectorAll('details')].map((el,i)=>({id:el.id,index:i,open:el.open}));
- b.innerHTML=html;b._settingsHTML=html;
+ b.innerHTML=html;b._settingsHTML=html;mountCCGiftGold();
  const next=[...b.querySelectorAll('details')];for(const d of details){const el=d.id?next.find(el=>el.id===d.id):next[d.index];if(el)el.open=d.open;}
  if(focused){const el=document.getElementById(focused);if(el&&b.contains(el))el.focus({preventScroll:true});}
  h.scrollTop=scroll;b.scrollTop=bodyScroll;moreHint();
@@ -918,7 +953,7 @@ const EV_SRC=[['earn','نتائج','نتائج أسهمك المباشرة، و�
 function stBody(){
  if(stTab==='general')return srow('عملة العرض','الأرقام الأصلية محفوظة بالريال',sseg([['SAR','SAR'],['JOD','JOD'],['USD','USD']],baseCur,'stCur'))+`<div class="fgrid"><label class="ff">هدف التقاعد (${baseCur})<input class="fi" type="number" min="0" value="${toB(S.totals.goal)}" onchange="saveRetire(this.value)"></label>${Object.keys(catGoals).map(k=>`<label class="ff">${KLF[k]} (${baseCur})<input class="fi" type="number" min="0" value="${toB(catGoals[k])}" onchange="stGoal('${k}',this.value)"></label>`).join('')}</div>`;
  if(stTab==='display')return srow('العودة للتصميم السابق','متاح للمقارنة',`<button class="fbtn" onclick="ENGINE.legacy()">فتح</button>`)+srow('خطوط الربط على الخريطة','إظهار الخطوط بين موقعك والدول المستثمر فيها',tgl(ST.globeLinks!==false,"saveCC('globeLinks',ST.globeLinks===false)"))+srow('سرعة الكرة','درجة دوران في الثانية',sseg([['s','هادئة'],['n','عادية'],['f','سريعة']],ST.spin,'stSpin'))+srow('وضع العرض الهادئ','عدد الدقائق بدون تفاعل',`<select class="fi" onchange="stIdle(this.value)">${[0,1,3,5,10].map(v=>`<option value="${v}" ${ST.idle===v?'selected':''}>${v||'إيقاف'}</option>`).join('')}</select>`)+srow('تقليل الحركة','يقلل انتقالات الواجهة',tgl(ST.reduce,"saveCC('reduce',!ST.reduce)"))+stHomeHTML();
- if(stTab==='assets')return registrySettings();
+ if(stTab==='assets')return registrySettings()+'<section id="giftGoldCC" class="gift-register"></section>';
  if(stTab==='alerts')return dividendAlertSettings()+ST.alerts.map((a,i)=>srow(a.a,(a.op==='ge'?'≥ ':'≤ ')+a.v,`<button class="fbtn wr" onclick="removeAlert(${i})">حذف</button>`)).join('')+`<div class="fgrid"><select id="alA" class="fi">${Object.keys(AS).map(n=>`<option>${n}</option>`).join('')}</select><select id="alO" class="fi"><option value="ge">أعلى أو يساوي</option><option value="le">أقل أو يساوي</option></select><input id="alV" class="fi" type="number" placeholder="السعر بعملة الأصل"></div><button class="fbtn" onclick="stAddAlert()">إضافة تنبيه</button>`;
  if(stTab==='events')return `<div class="empty">${sourceErrors.calendar?'بعض المصادر غير متاحة: '+esc(sourceErrors.calendar):'تظهر المواعيد المتاحة فقط. توقع الهدف تقديري.'}</div>`+(ST.events||[]).map((e,i)=>srow(esc(e.t),esc(e.d),`<button class="fbtn wr" onclick="removeEvent(${i})">حذف</button>`)).join('')+`<div class="fgrid"><input id="evD" class="fi" type="date"><input id="evT" class="fi" placeholder="الموعد"></div><button class="fbtn" onclick="stAddEvent()">إضافة موعد خاص</button>`;
  return `<div class="sect">التصدير</div><div class="factions"><button class="fbtn" onclick="stExport('xlsx')">Excel</button><button class="fbtn" onclick="stExport('csv')">CSV</button><button class="fbtn" onclick="stExport('json')">نسخة JSON</button><button class="fbtn" onclick="ENGINE.legacy();parent.document.getElementById('th-import').click()">استيراد Excel</button></div><div class="sect">مصادر مكوّنات الصناديق</div>`+Object.keys(XRAY_DATA).map(n=>srow(n,esc(S.composition[n]?.source||'البيانات الحالية'),`<button class="fbtn" onclick="stHold('${n}',this)">تحديث</button>`)).join('')+`<div class="sect">سلة المحذوفات</div>`+(DELETED.map((t,i)=>srow(t.assetName,t.date+' · '+t.action,`<button class="fbtn" onclick="stRestore(${i})">استرجاع</button>`)).join('')||'<p class="empty">فارغة</p>')+`<div class="sect">الحساب</div><p>المزامنة تلقائية كل بضع ثوانٍ. مفاتيح المصادر الخارجية تبقى على الخادم.</p><button class="fbtn wr" onclick="ENGINE.logout()">تسجيل الخروج</button>`;
@@ -1025,7 +1060,7 @@ function visibleOther(o){return o.inc!==false&&(o.type!=='unrealized'||S.include
 function syncSnapshot(force=false){
  const next=ENGINE.snapshot();const fingerprint=JSON.stringify({...next,updatedAt:0,status:undefined});
  const statusChanged=JSON.stringify(S.status)!==JSON.stringify(next.status);
- if(!force&&fingerprint===lastSnapshot){S.status=next.status;updateConnection();return;}
+ if(!force&&fingerprint===lastSnapshot){S.status=next.status;updateConnection();if($('giftGoldCC'))mountCCGiftGold();return;}
  const old=S;S=next;lastSnapshot=fingerprint;
  replaceObject(AS,S.AS);replaceObject(FX,{...S.FX,SAR:1});replaceObject(catGoals,S.catGoals);replaceObject(XRAY_DATA,S.XRAY_DATA);replaceObject(XR_COUNT,S.XR_COUNT);
  for(const [arr,key] of [[TXNS,'TXNS'],[CASH,'CASH'],[PROP,'PROP'],[OTHER,'OTHER']])arr.splice(0,arr.length,...(key==='OTHER'?S.OTHER.filter(visibleOther):S[key]));
