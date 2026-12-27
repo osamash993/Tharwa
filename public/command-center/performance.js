@@ -1,5 +1,5 @@
 import {normalizePerformance,marketSymbols,periodFor,performanceReport,calculateTwr,yearEndStatus} from './performance-engine.js?v=45701b720ded';
-const $=id=>document.getElementById(id),root=$('perfWorkspace'),dash=$('bnDashboard'),nav=$('perfNav'),radar=$('bnNav'),engine=parent.commandEngine;
+const $=id=>document.getElementById(id),root=$('perfWorkspace'),dash=$('bnDashboard'),nav=$('perfNav'),engine=parent.commandEngine;
 const state={year:'',filter:'all',asset:null,mode:'period',histories:{},loaded:false,loading:false,signature:'',run:0,loadedDay:'',loadedAt:0};
 const today=()=>new Date(Date.now()+3*3600000).toISOString().slice(0,10);
 const dayKey=()=>today()+'|'+new Date().toISOString().slice(0,10);
@@ -13,8 +13,8 @@ function currentQuotes(s,assets){const out={};for(const a of assets){const p=s.P
 function kpi(l,v,sub,c=''){const k=el('div',null,'st');k.append(el('div',l,'l'),el('div',v,'v n '+c),el('div',sub,'i'));return k}
 function card(l,v,c=''){const k=el('div',null,'cell');k.append(el('div',l,'l'),el('div',v,'v n '+c));return k}
 function info(msg,error=false){const n=$('perfStatus');n.textContent=msg;n.dataset.error=String(error)}
-function show(open,asset){if(open){if(radar?.getAttribute('aria-pressed')==='true')radar.click();window.closeHolo?.();nav.setAttribute('aria-pressed','true');root.hidden=false;dash.hidden=true;window.scrollTo(0,0);if(asset){state.asset=asset;state.filter='all'}refresh()}else{root.hidden=true;dash.hidden=false;nav.setAttribute('aria-pressed','false');window.scrollTo(0,0);window.dispatchEvent(new Event('resize'))}}
-nav.onclick=()=>show(root.hidden);radar?.addEventListener('click',()=>{if(!root.hidden)show(false)},{capture:true});window.openInvestmentPerformance=asset=>show(true,asset);$('perfBack').onclick=()=>show(false);
+function show(open,asset){if(open){window.closeOpportunityRadar?.();window.closeHolo?.();nav.setAttribute('aria-pressed','true');root.hidden=false;dash.hidden=true;window.scrollTo(0,0);if(asset){state.asset=asset;state.filter='all'}refresh()}else{root.hidden=true;dash.hidden=false;nav.setAttribute('aria-pressed','false');window.scrollTo(0,0);window.dispatchEvent(new Event('resize'))}}
+nav.onclick=()=>show(root.hidden);window.closeInvestmentPerformance=()=>{if(!root.hidden)show(false)};window.openInvestmentPerformance=asset=>show(true,asset);$('perfBack').onclick=()=>show(false);
 $('perfYear').onchange=e=>{state.year=e.target.value;render()};$('perfReload').onclick=()=>refresh(true);
 document.querySelectorAll('#perfFilters button').forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;render()});
 document.querySelectorAll('#perfLotMode button').forEach(b=>b.onclick=()=>{state.mode=b.dataset.m;renderDetail()});
