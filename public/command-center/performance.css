@@ -1,6 +1,36 @@
-#perfWorkspace[hidden]{display:none!important}#perfNav[aria-pressed=true]{color:var(--c);border-color:var(--c);background:var(--c12)}
-.perf-workspace{max-width:1500px;margin:auto;padding:18px 18px 80px;display:grid;gap:14px}.perf-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.perf-head h1{font-size:22px;margin:4px 0}.perf-controls,.perf-filter{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.perf-controls select{background:#04121d;border:1px solid var(--c35);color:var(--text);padding:7px 10px;font:inherit}.perf-controls button,.perf-filter button{padding:6px 10px;color:var(--text);background:var(--c04);border:1px solid var(--c20);cursor:pointer;font-family:inherit;font-size:11px}.perf-filter button.on{background:var(--c12);color:var(--cb);border-color:var(--c)}.perf-kpis{display:grid;grid-template-columns:1.45fr repeat(5,minmax(0,1fr));gap:8px}.perf-kpis .st{min-width:0;padding:12px 10px}.perf-kpis .v{font-size:25px;line-height:1.2}.perf-kpis .st:first-child .v{font-size:30px;color:#fff;text-shadow:0 0 12px var(--c35)}.perf-kpis .i{margin-top:4px}.perf-columns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(275px,1fr);gap:14px}.perf-chart{height:222px;width:100%;display:block}.perf-chart text{font-size:11px;fill:var(--muted)}.perf-year{display:grid;grid-template-columns:70px 1fr 90px;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--text);border-bottom:1px solid var(--c12);padding:8px 0;font:inherit;text-align:right;cursor:pointer}.perf-year:hover{background:var(--c04)}.perf-year .n{font-size:18px}.perf-year small{display:block;font-size:10px;color:var(--muted)}.perf-year .track{background:var(--c07);height:6px}.perf-year .track i{height:100%;display:block;background:var(--c)}.perf-year .track i.loss{background:var(--warn)}.perf-year .result{text-align:left}.perf-bridge{border:1px solid var(--c12);margin-top:12px;padding:9px 10px;display:grid;grid-template-columns:1fr auto;gap:7px 14px}.perf-bridge .total{border-top:1px solid var(--c20);padding-top:7px;color:var(--cb);font-weight:600}.perf-tablewrap{overflow-x:auto}.perf-table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}.perf-table th{background:var(--c04);color:var(--muted);font-weight:500;font-size:10.5px;padding:9px;border-bottom:1px solid var(--c20)}.perf-table td{padding:9px;border-bottom:1px solid var(--c07);font-size:12px}.perf-table .n{font-size:15px}.perf-table .meta{display:block;font-size:10px;color:var(--muted)}.perf-table tr[data-asset]{cursor:pointer}.perf-table tr[data-asset]:hover,.perf-table tr.selected{background:var(--c07)}.perf-table tr.selected td:first-child{border-right:2px solid var(--c)}.perf-table th:first-child,.perf-table td:first-child{min-width:135px}.perf-lot-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.perf-lot-kpis .v{font-size:20px}.perf-title{font-size:18px;color:var(--cb);font-weight:600}.perf-note{font-size:10.5px;color:var(--muted);line-height:1.75;margin-top:9px}.perf-alert{padding:10px 12px;border:1px solid var(--c20);background:var(--c04);color:var(--text);font-size:11.5px;line-height:1.7}.perf-alert[data-error=true]{border-color:#ff6b5a55;color:#ffaaa0}.perf-foot{text-align:center;color:var(--muted);font-size:10px}.perf-detail .ph{flex-wrap:wrap}.perf-chart-gap{height:222px;display:grid;place-items:center;border:1px dashed var(--c20);color:var(--muted);text-align:center;padding:15px}
-@media(max-width:1150px){.perf-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.perf-kpis .v{font-size:22px}}
-@media(max-width:780px){.perf-workspace{padding:12px 10px 70px;gap:12px}.perf-columns{grid-template-columns:1fr}.perf-kpis,.perf-lot-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.perf-kpis .st:first-child .v{font-size:24px}.perf-kpis .v{font-size:22px}.perf-head h1{font-size:19px}.perf-chart{height:185px}.perf-workspace .ph{flex-wrap:wrap}.perf-table th,.perf-table td{padding:8px}.perf-controls{width:100%}}
-
+/* Investment performance: home strip and details dialog. Type, colours and rows come from the shared panel/dialog classes. */
+.perf-strip{grid-column:1/-1}
+.perf-strip-grid{display:grid;grid-template-columns:390px minmax(0,1fr) 390px;gap:24px;align-items:start}
+.perf-strip-grid>*{min-width:0}
+.perf-strip .sect:first-child,.perf-dialog .mg .sect:first-child{margin-top:0}
+.perf-lead{font-size:10.5px;color:var(--c)}
+.perf-total{font-size:24px;color:var(--cb);text-align:left}
+.perf-total.dn{color:var(--warn)}
+.perf-split{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.perf-split b{color:var(--text)}
+.perf-note{font-size:10px;line-height:1.8;color:var(--muted);margin-top:8px}
+.perf-chart{display:block;width:100%;direction:ltr}
+.perf-chart text{font-family:sans-serif;fill:#7394a3}
+.perf-gap{display:grid;place-items:center;min-height:170px;border:1px dashed var(--c20);color:var(--muted);text-align:center;padding:15px;line-height:1.8}
+.perf-bar{width:100%;border:0;background:none;color:inherit;font-family:inherit;text-align:start;cursor:pointer}
+.perf-bar:hover{background:var(--c07)}
+.perf-bar .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.perf-bar .b i.loss{background:var(--warn)}
+.perf-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.perf-tools .fi{width:200px;min-height:34px;height:34px;font-size:11px;padding-block:0;margin-inline-start:auto}
+.perf-dialog .fmsg{margin:0 0 14px}
+.perf-scroll{overflow-x:auto;scrollbar-width:thin}
+.perf-scroll .tbl tr[data-perf]{cursor:pointer}
+.perf-scroll .tbl tr[data-perf]:hover,.perf-scroll .tbl tr.on{background:var(--c07)}
+.perf-scroll .tbl tr.on td:first-child{box-shadow:-2px 0 0 var(--c) inset}
+.perf-scroll .tbl small{display:block;font-size:9.5px;color:var(--muted);line-height:1.6}
+.perf-asset{border:1px solid var(--c20);background:var(--c04);padding:14px;margin-top:18px}
+.perf-asset-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.perf-asset-head h3{overflow-wrap:anywhere}
+.perf-asset .kg{margin-bottom:10px}
+.perf-years .go{display:block;width:calc(100% + 12px);border-inline:0;border-top:0;background:none;color:inherit;font-family:inherit;text-align:start;cursor:pointer}
+.perf-years .go:hover,.perf-years .go.on{background:var(--c07)}
+.perf-years .tr i.loss{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+@media(max-width:1300px){.perf-strip{order:-1}.perf-strip-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.perf-strip-grid>:last-child{grid-column:1/-1}}
+@media(max-width:820px){.perf-strip-grid{grid-template-columns:minmax(0,1fr);gap:14px}.perf-tools .fi{flex:1;margin:0}.perf-scroll .tbl{min-width:680px}.perf-scroll .tbl.lots{min-width:860px}.perf-scroll .tbl th,.perf-scroll .tbl td{white-space:nowrap}.perf-asset{padding:12px}}
 @media(max-width:700px){.asset-actions{flex-wrap:wrap}}
