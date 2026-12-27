@@ -1,20 +1,28 @@
 /* Investment performance: home strip and details dialog. Type, colours and rows come from the shared panel/dialog classes. */
 .perf-strip{grid-column:1/-1}
-.perf-strip-grid{display:grid;grid-template-columns:390px minmax(0,1fr) 390px;gap:24px;align-items:start}
+.perf-strip-grid{display:grid;grid-template-columns:minmax(340px,1fr) minmax(0,1.8fr) minmax(340px,1fr);gap:24px;align-items:start}
 .perf-strip-grid>*{min-width:0}
 .perf-strip .sect:first-child,.perf-dialog .mg .sect:first-child{margin-top:0}
 .perf-lead{font-size:10.5px;color:var(--c)}
-.perf-total{font-size:24px;color:var(--cb);text-align:left}
+.perf-total{font-size:20px;color:var(--cb);text-align:left}
 .perf-total.dn{color:var(--warn)}
-.perf-split{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.perf-strip .cell .v{font-size:13px}
+.perf-split{font-size:10.5px;color:var(--muted);margin:4px 0 12px}
 .perf-split b{color:var(--text)}
 .perf-note{font-size:10px;line-height:1.8;color:var(--muted);margin-top:8px}
-.perf-chart{display:block;width:100%;direction:ltr}
-.perf-chart text{font-family:sans-serif;fill:#7394a3}
+.perf-slot{min-height:210px}
+.perf-chart{display:block;direction:ltr}
+.perf-chart text{font-family:sans-serif;fill:var(--muted)}
 .perf-gap{display:grid;place-items:center;min-height:170px;border:1px dashed var(--c20);color:var(--muted);text-align:center;padding:15px;line-height:1.8}
 .perf-bar{width:100%;border:0;background:none;color:inherit;font-family:inherit;text-align:start;cursor:pointer}
 .perf-bar:hover{background:var(--c07)}
-.perf-bar .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.perf-bar .k{width:78px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.perf-bar .k{font-size:10.5px}
+.perf-bar .v{width:76px}
+.perf-sold{color:var(--muted);border-top:1px solid var(--c07);margin-top:3px;padding-top:6px}
+.perf-sold .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.perf-scroll .tbl tr.sold{opacity:.6}
+.perf-scroll .tbl tr.sold.on{opacity:1}
 .perf-bar .b i.loss{background:var(--warn)}
 .perf-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
 .perf-tools .fi{width:200px;min-height:34px;height:34px;font-size:11px;padding-block:0;margin-inline-start:auto}

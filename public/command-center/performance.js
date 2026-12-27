@@ -44,33 +44,40 @@ function status({report,close}){
 }
 
 // ── Shared pieces ───────────────────────────────────────
-function chart({report:r,period},id,narrow){
+// Drawn at its real pixel width, so type and line weights never scale with the screen.
+function chart({report:r,period},id,W){
  if(!r.series.length)return `<div class="perf-gap">${state.loading?'جاري جلب الأسعار التاريخية…':'لا يمكن رسم العائد الفعلي بدون أسعار تاريخية مكتملة.'}</div>`;
- const W=narrow?360:640,H=narrow?170:212,R=W-60,B=H-28,T=22,pts=r.series,first=Date.parse(r.firstFunded),days=Math.max(1,(Date.parse(period.end)-first)/86400000+1);
+ const H=190,R=W-36,B=H-26,T=10,pts=r.series,first=Date.parse(r.firstFunded),days=Math.max(1,(Date.parse(period.end)-first)/86400000+1);
  const bench=(v,d)=>100*(Math.pow(1+v,(Math.max(0,Date.parse(d)-first)/86400000+1)/365)-1),top=Math.max(4,...pts.map(p=>p.r),bench(.1,period.end)),low=Math.min(0,...pts.map(p=>p.r)),step=Math.max(1,Math.ceil((top-low)/4)),hi=Math.ceil(top/step)*step,lo=Math.floor(low/step)*step;
  const X=d=>8+(R-8)*Math.max(0,(Date.parse(d)-first)/86400000)/Math.max(1,days-1),Y=v=>B-(v-lo)/(hi-lo)*(B-T),path=f=>pts.map((p,i)=>(i?'L':'M')+X(p.d).toFixed(1)+','+Y(f(p)).toFixed(1)).join('');
- let grid='';for(let v=lo;v<=hi;v+=step)grid+=`<line x1="8" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(79,216,255,${v===0&&lo<0?.25:.08})"/><text x="${R+10}" y="${Y(v)+3}" font-size="9">${v}%</text>`;
+ let grid='';for(let v=lo;v<=hi;v+=step)grid+=`<line x1="8" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(79,216,255,${v===0&&lo<0?.2:.08})"/><text x="${R+8}" y="${Y(v)+3}" font-size="9">${v}%</text>`;
  let last='',ticks='';const long=days>370,months=[];for(const p of pts){const m=p.d.slice(0,7);if(m!==last){months.push(p.d);last=m;}}
- const every=long?Math.ceil(months.length/(narrow?4:7)):1;months.forEach((d,i)=>{if(i%every===0&&X(d)<R-(long?20:0))ticks+=`<text x="${X(d)}" y="${H-5}" font-size="8">${long?d.slice(0,7):d.slice(5,7)}</text>`;});
+ const every=long?Math.ceil(months.length/Math.max(3,Math.floor(W/90))):1;months.forEach((d,i)=>{if(i%every===0&&X(d)<R-(long?20:0))ticks+=`<text x="${X(d)}" y="${H-5}" font-size="8">${long?d.slice(0,7):d.slice(5,7)}</text>`;});
  const line=path(p=>p.r),end=pts.at(-1);
- return `<div class="cleg"><span><i></i>محفظتك</span><span>┄ هدف 7%</span><span>⋯ هدف 10%</span></div><svg class="perf-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="أداء المحفظة ${pct(r.twr)} مقابل هدفي 7% و10% سنوياً"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4fd8ff" stop-opacity=".26"/><stop offset="1" stop-color="#4fd8ff" stop-opacity="0"/></linearGradient></defs>${grid}${ticks}<path d="${line}L${X(end.d)},${Y(lo)}L${X(pts[0].d)},${Y(lo)}Z" fill="url(#${id})"/><path d="${path(p=>bench(.07,p.d))}" fill="none" stroke="#fff" stroke-dasharray="6 4"/><path d="${path(p=>bench(.1,p.d))}" fill="none" stroke="#7394a3" stroke-dasharray="2 4"/><path d="${line}" fill="none" stroke="#4fd8ff" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px #4fd8ff)"/><circle cx="${X(end.d)}" cy="${Y(end.r)}" r="3.5" fill="#fff"/></svg>`;
+ return `<div class="cleg"><span><i></i>محفظتك</span><span>┄ هدف 7%</span><span>⋯ هدف 10%</span></div><svg class="perf-chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="أداء المحفظة ${pct(r.twr)} مقابل هدفي 7% و10% سنوياً"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4fd8ff" stop-opacity=".14"/><stop offset="1" stop-color="#4fd8ff" stop-opacity="0"/></linearGradient></defs>${grid}${ticks}<path d="${line}L${X(end.d)},${Y(lo)}L${X(pts[0].d)},${Y(lo)}Z" fill="url(#${id})"/><path d="${path(p=>bench(.07,p.d))}" fill="none" stroke="#b4f3ff" stroke-opacity=".5" stroke-dasharray="6 4"/><path d="${path(p=>bench(.1,p.d))}" fill="none" stroke="#56768a" stroke-dasharray="2 4"/><path d="${line}" fill="none" stroke="#4fd8ff" stroke-width="1.3" stroke-opacity=".85" stroke-linejoin="round"/><circle cx="${X(end.d)}" cy="${Y(end.r)}" r="2.5" fill="#b4f3ff"/></svg>`;
 }
-const bar=(action,value,label,width,v,display,dim)=>`<button type="button" class="hb2 perf-bar" data-perf="${action}" data-value="${esc(value)}"><span class="k n">${esc(label)}</span><span class="b"><i class="${v<0?'loss':''}" style="width:${Math.max(0,Math.min(100,width)).toFixed(1)}%;opacity:${dim?.55:1}"></i></span><span class="v n ${v<0?'dn':''}">${display}</span></button>`;
+const slot=id=>`<div class="perf-slot" data-chart="${id}"></div>`;
+function drawChart(sel,id){const el=document.querySelector(`[data-chart="${id}"]`);if(el)el.innerHTML=chart(sel,id,Math.max(240,Math.round(el.clientWidth)||640));}
+const bar=(action,value,label,width,v,display,dim)=>`<button type="button" class="hr perf-bar" data-perf="${action}" data-value="${esc(value)}"><span class="k n">${esc(label)}</span><span class="b"><i class="${v<0?'loss':''}" style="width:${Math.max(0,Math.min(100,width)).toFixed(1)}%;opacity:${dim?.35:.65}"></i></span><span class="v n ${v<0?'dn':''}">${display}</span></button>`;
+
+// Current holdings come first, largest value on top; fully sold assets always follow them.
+const held=r=>r.lifetimeLots.some(l=>l.remaining>1e-8),byHolding=rows=>[...rows].sort((a,b)=>held(b)-held(a)||(b.ending??b.lifeCost)-(a.ending??a.lifeCost));
 
 // ── Home strip ──────────────────────────────────────────
 function renderHome(m){
  const box=$('perfHome');if(!m){box.innerHTML=`<div class="empty">${S.loaded?'أضف حركات شراء لتظهر نتائج الأداء':'جاري تحميل الأداء…'}</div>`;return;}
- const cur=m.get(thisYear()),r=cur.report,st=status(cur),rows=[...r.rows].sort((a,b)=>(b.pnl??-Infinity)-(a.pnl??-Infinity)),shown=rows.length>6?[...rows.slice(0,4),...rows.slice(-2)]:rows,max=Math.max(1,...rows.map(x=>Math.abs(x.pnl??0)));
+ const cur=m.get(thisYear()),r=cur.report,st=status(cur),rows=byHolding(r.rows),own=rows.filter(held),shown=own.slice(0,8),sold=rows.filter(x=>!held(x)),soldPnl=sold.every(x=>has(x.pnl))?sold.reduce((n,x)=>n+x.pnl,0):null,max=Math.max(1,...shown.map(x=>Math.abs(x.pnl??0)));
  const years=m.years.slice(-3).reverse().map(y=>({y,twr:m.get(y).report.twr})),peak=Math.max(1,...years.map(x=>Math.abs(x.twr??0)));
  box.innerHTML=`<div class="perf-strip-grid"><div><div class="perf-lead">صافي الربح · ${num(thisYear())} حتى اليوم</div><div class="n perf-total ${r.pnl<0?'dn':''}">${money(r.pnl)}</div><div class="perf-split">سعري <b class="n">${money(r.pnl==null?null:r.pnl-r.div)}</b> · توزيعات <b class="n">${money(r.div)}</b></div><div class="kg2">${cell('أداء المحفظة',pct(r.twr),tone(r.twr))}${cell('عائدك السنوي',pct(r.investorReturn),tone(r.investorReturn))}${cell('صافي ما استثمرته',money(r.buy-r.sell))}${cell('القيمة الآن',money(r.ending))}</div>${st.ok?'':`<div class="perf-note">${esc(st.text)}</div>`}</div>
- <div>${sect('ti-chart-line','الأداء مقابل الهدف')}${chart(cur,'perfAreaHome',box.clientWidth<480)}</div>
- <div>${sect('ti-briefcase','مساهمة كل أصل بالربح')}${shown.map(x=>bar('asset',x.asset.name,x.asset.name,Math.abs(x.pnl??0)/max*100,x.pnl,signed(x.pnl))).join('')}${rows.length>shown.length?`<button type="button" class="tourbtn" data-perf="tab" data-value="assets">كل الأصول (${rows.length})</button>`:''}${sect('ti-calendar-event','سنة بسنة')}${years.map(x=>bar('open-year',x.y,x.y,Math.abs(x.twr??0)/peak*100,x.twr,pct(x.twr),x.y!==thisYear())).join('')}</div></div>`;
+ <div>${sect('ti-chart-line','الأداء مقابل الهدف')}${slot('perfAreaHome')}</div>
+ <div>${sect('ti-briefcase','مساهمة كل أصل بالربح')}${shown.map(x=>bar('asset',x.asset.name,x.asset.name,Math.abs(x.pnl??0)/max*100,x.pnl,signed(x.pnl))).join('')}${sold.length?`<button type="button" class="hr perf-bar perf-sold" data-perf="tab" data-value="assets"><span class="nm">متخارج منها · ${sold.map(x=>esc(x.asset.name)).join('، ')}</span><span class="v n">${signed(soldPnl)}</span></button>`:''}${own.length>shown.length?`<button type="button" class="tourbtn" data-perf="tab" data-value="assets">كل الأصول (${rows.length})</button>`:''}${sect('ti-calendar-event','سنة بسنة')}${years.map(x=>bar('open-year',x.y,x.y,Math.abs(x.twr??0)/peak*100,x.twr,pct(x.twr),x.y!==thisYear())).join('')}</div></div>`;
+ drawChart(cur,'perfAreaHome');
 }
 
 // ── Details dialog ──────────────────────────────────────
 function overviewTab(sel){
  const r=sel.report,row=(k,v,c='')=>`<div class="pj"><span class="k">${k}</span>${num(v,c)}</div>`;
- return `<div class="mg"><div>${sect('ti-chart-line','الأداء مقابل الهدف')}${chart(sel,'perfAreaDialog',innerWidth<560)}<div class="perf-note">العائد الزمني يعزل أثر الشراء والبيع، بافتراض تمويل الشراء أول اليوم والسحب والتوزيعات بنهايته. الأهداف مركبة منذ أول استثمار بالفترة، وليست مضمونة.</div></div><div>${sect('ti-arrows-exchange','كيف وصلت لقيمة نهاية الفترة')}${row('قيمة البداية',money(r.opening))}${row('المشتريات',signed(r.buy))}${row('المبيعات',money(-r.sell))}${row('الربح السعري',signed(r.pnl==null?null:r.pnl-r.div),tone(r.pnl==null?null:r.pnl-r.div))}${row('قيمة نهاية الفترة',money(r.ending),'up')}${row('التوزيعات النقدية · منفصلة',money(r.div))}</div></div>`;
+ return `<div class="mg"><div>${sect('ti-chart-line','الأداء مقابل الهدف')}${slot('perfAreaDialog')}<div class="perf-note">العائد الزمني يعزل أثر الشراء والبيع، بافتراض تمويل الشراء أول اليوم والسحب والتوزيعات بنهايته. الأهداف مركبة منذ أول استثمار بالفترة، وليست مضمونة.</div></div><div>${sect('ti-arrows-exchange','كيف وصلت لقيمة نهاية الفترة')}${row('قيمة البداية',money(r.opening))}${row('المشتريات',signed(r.buy))}${row('المبيعات',money(-r.sell))}${row('الربح السعري',signed(r.pnl==null?null:r.pnl-r.div),tone(r.pnl==null?null:r.pnl-r.div))}${row('قيمة نهاية الفترة',money(r.ending),'up')}${row('التوزيعات النقدية · منفصلة',money(r.div))}</div></div>`;
 }
 function assetDetail(r){
  const all=state.mode==='all'||state.year==='all',lots=all?r.lifetimeLots:r.periodLots,sum=f=>lots.every(x=>has(f(x)))?lots.reduce((n,x)=>n+f(x),0):null,pnl=sum(x=>x.pnl),unit=r.asset.kind==='gold'?' غ':'';
@@ -81,9 +88,9 @@ function assetDetail(r){
  <div class="perf-note">${all?'الدفعات من تاريخ شرائها حتى نهاية الفترة المختارة.':'الدفعة القديمة تُقارن بقيمتها أول السنة؛ الدفعة الجديدة بتكلفتها.'} المبيعات موزعة FIFO حسب سجل الحركات. التوزيعات تظهر على مستوى الأصل وليس الدفعة. عائد الدفعة سعري غير سنوي. التوزيعات ${num(money(all?r.lifeDiv:r.div))}.</div></section>`;
 }
 function assetsTab(m,sel){
- const visible=sel.report.rows.filter(r=>state.filter==='all'||r.asset.kind===state.filter);if(!visible.some(r=>r.asset.name===state.asset))state.asset=visible[0]?.asset.name??null;
+ const visible=byHolding(sel.report.rows).filter(r=>state.filter==='all'||r.asset.kind===state.filter);if(!visible.some(r=>r.asset.name===state.asset))state.asset=visible[0]?.asset.name??null;
  const issues=r=>(sel.close?.issues||[]).filter(i=>i.asset===r.asset.name).map(i=>`<small>${i.side==='opening'?'بداية':'نهاية'}: ${esc(i.symbol||'السوق')} · ${i.actual||'غير متاح'} / المتوقع ${i.expected}</small>`).join('');
- const rows=visible.map(r=>{const a=r.asset,twr=calculateTwr([a],sel.period,state.histories,sel.period.end===today()?m.quotes:{})?.twr??null;return `<tr class="${a.name===state.asset?'on':''}" data-perf="pick" data-value="${esc(a.name)}" tabindex="0" role="button" aria-pressed="${a.name===state.asset}"><td><b>${esc(a.name)}</b>${r.endQuote?.date?`<small>سعر ${num(r.endQuote.date)}${r.endQuote.estimated?' · تقديري':''}</small>`:''}${issues(r)}</td>${[r.opening,r.buy,r.sell,r.ending,r.div].map(n=>`<td class="num">${num(money(n))}</td>`).join('')}<td class="num">${num(signed(r.pnl),tone(r.pnl))}</td><td class="num">${num(pct(twr),tone(twr))}</td><td class="num">${num(pct(r.lifeReturn),tone(r.lifeReturn))}</td></tr>`;}).join('');
+ const rows=visible.map(r=>{const a=r.asset,twr=calculateTwr([a],sel.period,state.histories,sel.period.end===today()?m.quotes:{})?.twr??null;return `<tr class="${a.name===state.asset?'on':''} ${held(r)?'':'sold'}" data-perf="pick" data-value="${esc(a.name)}" tabindex="0" role="button" aria-pressed="${a.name===state.asset}"><td><b>${esc(a.name)}</b>${held(r)?'':' <span class="kt">متخارج</span>'}${held(r)&&r.endQuote?.date?`<small>سعر ${num(r.endQuote.date)}${r.endQuote.estimated?' · تقديري':''}</small>`:''}${issues(r)}</td>${[r.opening,r.buy,r.sell,r.ending,r.div].map(n=>`<td class="num">${num(money(n))}</td>`).join('')}<td class="num">${num(signed(r.pnl),tone(r.pnl))}</td><td class="num">${num(pct(twr),tone(twr))}</td><td class="num">${num(pct(r.lifeReturn),tone(r.lifeReturn))}</td></tr>`;}).join('');
  const chosen=visible.find(r=>r.asset.name===state.asset);
  return `<div class="fl">${[['all','الكل'],['etf','صناديق'],['stock','أسهم'],['gold','ذهب']].map(([k,l])=>`<button type="button" class="${state.filter===k?'on':''}" data-perf="filter" data-value="${k}">${l}</button>`).join('')}</div><div class="perf-scroll"><table class="tbl"><thead><tr><th scope="col">الأصل</th>${['بداية الفترة','المشتريات','المبيعات','نهاية الفترة','التوزيعات','صافي الربح','أداء الفترة','منذ الشراء*'].map(h=>`<th scope="col" class="num">${h}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td colspan="9" class="mu">لا أصول ضمن هذا التصنيف</td></tr>'}</tbody></table></div><div class="perf-note">اضغط على الأصل لعرض تفاصيله ودفعاته. * العائد البسيط منذ الشراء = الربح الشامل للتوزيعات / مجموع تكلفة الدفعات. يشمل الأصول المباعة ولا يفترض أن التوزيعات المتوقعة استُلمت.</div>${chosen?assetDetail(chosen):''}`;
 }
@@ -108,16 +115,17 @@ function dialogHTML(){
 function redraw(){
  if(!dialogOpen())return;
  const x=[...document.querySelectorAll('#perfDialog .perf-scroll')].map(e=>e.scrollLeft),f=document.activeElement?.closest?.('#perfDialog [data-perf],#perfYear'),id=f&&(f.id?'#'+f.id:`[data-perf="${f.dataset.perf}"]`+(f.dataset.value!=null?`[data-value="${CSS.escape(f.dataset.value)}"]`:''));
- const was=refreshingDialog;refreshingDialog=true;try{openHolo(dialogHTML());}finally{refreshingDialog=was;}
+ const was=refreshingDialog;refreshingDialog=true;try{showDialog();}finally{refreshingDialog=was;}
  document.querySelectorAll('#perfDialog .perf-scroll').forEach((e,i)=>{e.scrollLeft=x[i]||0;});
  if(id)document.querySelector('#perfDialog '+id)?.focus({preventScroll:true});
 }
 function render(){viewKey=currentKey();renderHome(model());redraw();}
 const currentKey=()=>key(assetList(S))+JSON.stringify(S.POS)+baseCur+S.loaded;
-function openDialog(){activeDialog={fn:'openInvestmentPerformance',args:[]};openHolo(dialogHTML());}
+function showDialog(){openHolo(dialogHTML());const m=model();if(m&&state.tab==='overview')drawChart(m.get(state.year),'perfAreaDialog');}
+function openDialog(){activeDialog={fn:'openInvestmentPerformance',args:[]};showDialog();}
 const showAsset=()=>requestAnimationFrame(()=>$('perfAsset')?.scrollIntoView({block:'nearest',behavior:document.body.classList.contains('reduce')?'auto':'smooth'}));
 window.openInvestmentPerformance=asset=>{
- if(refreshingDialog){openHolo(dialogHTML());return;}
+ if(refreshingDialog){showDialog();return;}
  state.year=thisYear();state.tab=asset?'assets':'overview';state.mode='period';
  if(asset){state.asset=asset;state.filter='all';const m=model();if(m&&!m.get(state.year).report.rows.some(r=>r.asset.name===asset))state.year='all';}
  openDialog();if(asset)setTimeout(showAsset,600);
@@ -136,8 +144,8 @@ const actions={
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-perf]');if(t)actions[t.dataset.perf]?.(t.dataset.value);});
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches?.('tr[data-perf]')){e.preventDefault();actions[t.dataset.perf](t.dataset.value);}});
 document.addEventListener('change',e=>{if(e.target.id==='perfYear'){state.year=e.target.value;redraw();}});
-let timer=null,width=innerWidth;
+let timer=null,resizing=null,width=0;
 const sync=()=>{if(S.loaded&&(currentKey()!==viewKey||state.loadedDay&&state.loadedDay!==dayKey()))refresh();};
 parent.addEventListener('portfolio:changed',()=>{clearTimeout(timer);timer=setTimeout(sync,500);});
-addEventListener('resize',()=>{if(innerWidth===width)return;width=innerWidth;clearTimeout(timer);timer=setTimeout(render,250);});
+new ResizeObserver(()=>{const w=$('perfHome').clientWidth;if(!w||w===width)return;width=w;clearTimeout(resizing);resizing=setTimeout(render,200);}).observe($('perfHome'));
 const start=setInterval(()=>{if(S.loaded){clearInterval(start);sync();}},1000);
